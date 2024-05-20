@@ -8,8 +8,12 @@ There's a lot of equipment in a makerspace that can be dangerous to operate with
 
 ## Table of Contents (Alphabetical Order)
 Electronics Design Notes - Notes on the design theory and choices made when developing this system
+
 End-User Manual: A simple guide on using the system
+
 Machine Integration: Notes on how we've integrated the switches with different machines at RIT
+
 Manufacturing Notes: Information on ordering and assembling new access control hardware
+
 New System Deployment: Guide on deploying new hardware including initial configuration and general machine integration.
 
