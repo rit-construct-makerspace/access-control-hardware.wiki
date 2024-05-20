@@ -8,9 +8,9 @@ There's a lot of equipment in a makerspace that can be dangerous to operate with
 
 ## Table of Contents (Alphabetical Order)
 
-Access Control System Overview - General Information on the Hardware and its capabilities / use-case
+Access Control System Overview: General Information on the Hardware and its capabilities / use-case
 
-Electronics Design Notes - Notes on the design theory and choices made when developing this system
+Electronics Design Notes: Notes on the design theory and choices made when developing this system
 
 End-User Manual: A simple guide on using the system
 
