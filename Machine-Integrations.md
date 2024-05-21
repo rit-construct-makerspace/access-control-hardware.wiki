@@ -74,7 +74,7 @@ ELX Controller Max Current Draw:
 </details>
 
 <details>
-  <summary>EProtoTrak RLX Lathe</summary>
+  <summary>ProtoTrak RLX Lathe</summary>
 
 The ProtoTrak machines offer a simple, obvious way to switch them off, but with a major drawback. All of the controllers have an independent 120v connection coming from the control box that only runs the controller itself, meaning the high-current, high-voltage connection to the machine can be safely ignored while still resulting in an effective lockout. The drawback to this is that removing the keycard would hard-kill the machine, which in addition to not being proper shutdown procedure, means all critical data (XYZ position, program, tool libraries, etc.) is lost. Therefore, we've put a call in to TRAK to see if there is a way to add a secondary e-stop to the controller. Pressing the e-stop does not interrupt power to the controller so all data is preserved, but it does completely stop the ability to interact with the controller and stop all axis/spindle movements until the e-stop is cleared. 
 
@@ -99,12 +99,16 @@ All of our Laguna bandsaws have motors too large to AC switch. Luckily, they all
 </details>
 
 <details>
-  <summary>Powermatic Variable Speed Drill Press </summary>
+  <summary>Powermatic PM2820EVS Variable Speed Drill Press </summary>
+
+Our PowerMatic drill presses have at most a 1HP motor, so the AC switch can be used to toggle them. 
 
 </details>
 
 <details>
   <summary>Jet 8x14 Horizontal Bandsaw</summary>
+
+The Jet 8x14 is a 1HP motor, so it can be interrupted with the AC switch. 
 
 </details>
 
@@ -114,12 +118,16 @@ All of our Laguna bandsaws have motors too large to AC switch. Luckily, they all
 </details>
 
 <details>
-  <summary>Powermatic Drill Press</summary>
+  <summary>Powermatic PM2800B Drill Press</summary>
+
+Our PowerMatic drill presses have at most a 1HP motor, so the AC switch can be used to toggle them. 
 
 </details>
 
 <details>
-  <summary>Laguna BB1216 Sander</summary>
+  <summary>Laguna DB126 Sander</summary>
+
+the DB126 has a motor too large for an AC switch. There are no interlocks or secondary ways to internally shut it off. A custom solution may be needed for this device.
 
 </details>
 
@@ -131,51 +139,76 @@ All of our Laguna bandsaws have motors too large to AC switch. Luckily, they all
 </details>
 
 <details>
-  <summary>Laguna SS24T</summary>
+  <summary>Laguna SS24T Spindle Sander</summary>
+
+The SS24T has a 1HP motor, so it can be controlled with the AC switch.
 
 </details>
 
 <details>
-  <summary>Festool KS120 Chop Saw</summary>
+  <summary>Laguna PX20 Planer</summary>
+
+The PX20 has a limit switch on the hood, that a signal relay can go in series with to control the machine. 
+
+</details>
+
+<details>
+  <summary>Laguna JX8 Jointer</summary>
+
+The JX8 has a knee stop bar on it, that internally is a limit switch. A signal relay in series with this will stop the motor from moving. 
+
+</details>
+
+<details>
+  <summary>Festool KS120 Miter Saw</summary>
 
 </details>
 
 <details>
   <summary>Jet Scroll Saw TSS18</summary>
 
+The JET scroll saw is only a 1/16HP motor, so it can easily be interfaced with using an AC switch. 
+
 </details>
 
 <details>
   <summary>ShopSabre IS510 CNC Router</summary>
+
+The ShopSabre machine is an excellent candidate for a USB switch. Without the keyboard and mouse, there is no way to move/manipulate the machine. 
 
 </details>
 
 <details>
   <summary>ShopBot 5 Axis CNC Router</summary>
 
+Unknown, todo
+
 </details>
 
 <details>
   <summary>Haas TM1P CNC Mill</summary>
 
+On Haas machines, we've found the best solution is to go in series with the door interlock switch. This provides a low-voltage, easy-to-adapt interface for a signal relay. With the door interlock stuck in the open position, you cannot complete the machine startup sequence, spin the spindle, turn on coolant, or execute programs. 
+
 </details>
 
 <details>
-  <summary>Haas STL10 CNC Lathe</summary>
+  <summary>Haas ST10 CNC Lathe</summary>
+
+On Haas machines, we've found the best solution is to go in series with the door interlock switch. This provides a low-voltage, easy-to-adapt interface for a signal relay. With the door interlock stuck in the open position, you cannot complete the machine startup sequence, spin the spindle, turn on coolant, or execute programs. 
 
 </details>
 
 <details>
   <summary>OMAX MicroMax Water Jet</summary>
 
+The OMAX MicroMax is a perfect candidate for a USB switch. Without the keyboard and mouse, all you can do on the machine is turn on/off the pump's low-pressure side, or press the e-stop. 
+
 </details>
 
 <details>
   <summary>Fablight 4500 Laser Cutter</summary>
 
-</details>
-
-<details>
-  <summary>Electronics Benches</summary>
+The Fablight 4500 has a small key interlock on the front panel, that can be piggybacked off of with a signal relay. 
 
 </details>
