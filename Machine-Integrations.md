@@ -20,14 +20,6 @@ Full Bench Max Current Draw:
 
 All Bernina textiles equipment worked well with a simple power interruption. The machines are able to gracefully recover from being powered down and up by a mains disconnect, and it was the least invasive way to interact with the machine. 
 
-Bernina 475 Sewing Machine Current Draw: 
-
-Bernina 590 Sewing Machine Current Draw:
-
-Bernina Serger Sewing Machine Current Draw:
-
-Bernina E16 Embroidery Machine Current Draw: 
-
 </details>
 
 <details>
@@ -37,8 +29,6 @@ Bernina E16 Embroidery Machine Current Draw:
 
 The Roland Vinyl Cutter is another machine where a simple power interruption was fine. While we implemented this switch on the AC side so we can also siphon off power to run the access control system, the system's low-current external DC power supply lends itself to easily using the signal relay switch. 
 
-Roland Vinyl Cutter Max Current Draw:
-
 </details>
 
 <details>
@@ -46,11 +36,9 @@ Roland Vinyl Cutter Max Current Draw:
 
 ##Epilog Fusion Edge Laser Cutter
 
-The SHED has 2 Fusion Edge laser cutters, an Edge 12 and an Edge 24. Both of these draw a low enough current that a simple AC switch is more than sufficient. Alternatively, it was considered to use a USB switch to disconnect both the keyboard/mouse from the control computer, as well as the laser from the computer itself. The tradeoff here is that this would allow the laser to still operate without a keycard present. The signal relay could also be used along with the fume extractor data connection, with the access control system emulating a fume extractor fault to "turn off" the laser cutter. 
+The SHED has 2 Fusion Edge laser cutters, an Edge 12 and an Edge 24. Both of these draw a low enough current that a simple AC switch is more than sufficient. 
 
-Fusion Edge 12 Max Current Draw:
-
-Fusion Edge 24 Max Current Draw:
+Alternatively, it was considered to use a USB switch to disconnect both the keyboard/mouse from the control computer, as well as the laser from the computer itself. The tradeoff here is that this would allow the laser to still operate without a keycard present. The signal relay could also be used along with the fume extractor data connection, with the access control system emulating a fume extractor fault to "turn off" the laser cutter. 
 
 </details>
 
@@ -61,8 +49,6 @@ Fusion Edge 24 Max Current Draw:
 
 The Fusion Pro at the SHED is both too high current and voltage for the AC switch to work. Therefore, either a USB switch or signal relay will have to be used to switch it. The signal relay can either be implemented in the fume extractor connection, emulating a fault signal unless a valid keycard is present, although this would mean the laser cutter itself is always on. The same goes for using a USB switch to lock out its control computer or connection to the control computer. Therefore, the most likely solution is to replace the key switch on the Fusion Pro with a signal relay. In addition to providing an easy way to turn off main power to the machine itself, we've always been concerned about losing/having the key be stolen, and suddenly not being able to turn on the machine. 
 
-Fusion Pro Key Switch Voltage/Current: 
-
 </details>
 
 <details>
@@ -72,8 +58,6 @@ Fusion Pro Key Switch Voltage/Current:
 
 The Bantam CNC Mill is small enough that directly interrupting its AC power is sufficient to turn it off. If needed, you could alternatively interrupt the USB connection from the computer to the mill, since it drip-feeds G-Code. 
 
-Bantam Mill Max Current Draw: 
-
 </details>
 
 <details>
@@ -81,9 +65,7 @@ Bantam Mill Max Current Draw:
 
 ## ProtoTrak ELX Lathe
 
-The ProtoTrak machines offer a simple, obvious way to switch them off, but with a major drawback. All of the controllers have an independent 120v connection coming from the control box that only runs the controller itself, meaning the high-current, high-voltage connection to the machine can be safely ignored while still resulting in an effective lockout. The drawback to this is that removing the keycard would hard-kill the machine, which in addition to not being proper shutdown procedure, means all critical data (XYZ position, program, tool libraries, etc.) is lost. Therefore, we've put a call in to TRAK to see if there is a way to add a secondary e-stop to the controller. Pressing the e-stop does not interrupt power to the controller so all data is preserved, but it does completely stop the ability to interact with the controller and stop all axis/spindle movements until the e-stop is cleared. 
-
-ELX Controller Max Current Draw:
+The ELX controller has a 4 pin connector out the back labeled "E-stop", that is used to indicate to the spindle motor that the e-stop has been pressed and to brake. Interrupting this wire with a Signal Relay will make it so the spindle cannot be activated without a key card, but the controller and X/Y axes can still be used as normal.
 
 </details>
 
@@ -92,9 +74,7 @@ ELX Controller Max Current Draw:
 
 ## ProtoTrak RLX Lathe
 
-The ProtoTrak machines offer a simple, obvious way to switch them off, but with a major drawback. All of the controllers have an independent 120v connection coming from the control box that only runs the controller itself, meaning the high-current, high-voltage connection to the machine can be safely ignored while still resulting in an effective lockout. The drawback to this is that removing the keycard would hard-kill the machine, which in addition to not being proper shutdown procedure, means all critical data (XYZ position, program, tool libraries, etc.) is lost. Therefore, we've put a call in to TRAK to see if there is a way to add a secondary e-stop to the controller. Pressing the e-stop does not interrupt power to the controller so all data is preserved, but it does completely stop the ability to interact with the controller and stop all axis/spindle movements until the e-stop is cleared. 
-
-RLX Controller Max Current Draw:
+The specific RLX-equipped lathe we have in the SHED has a secondary e-stop already installed in the front of the machine, that is easily intercepted with a Signal Relay. This will put the machine into an e-stop state, stopping all exes and the spindle from moving. The controller will also go into an obvious error state until the e-stop is rectified.
 
 </details>
 
@@ -103,9 +83,7 @@ RLX Controller Max Current Draw:
 
 ## ProtoTrak KMX Mill
 
-The ProtoTrak machines offer a simple, obvious way to switch them off, but with a major drawback. All of the controllers have an independent 120v connection coming from the control box that only runs the controller itself, meaning the high-current, high-voltage connection to the machine can be safely ignored while still resulting in an effective lockout. The drawback to this is that removing the keycard would hard-kill the machine, which in addition to not being proper shutdown procedure, means all critical data (XYZ position, program, tool libraries, etc.) is lost. Therefore, we've put a call in to TRAK to see if there is a way to add a secondary e-stop to the controller. Pressing the e-stop does not interrupt power to the controller so all data is preserved, but it does completely stop the ability to interact with the controller and stop all axis/spindle movements until the e-stop is cleared. 
-
-KMX Controller Max Current Draw:
+The K3 KMS mill we have at the SHED has a "EURO E-STOP" DB9 connector on it, that is normally bypassed by a jumper head. This jumper head connects pin 1-6, 2-4, 3-5, and 7-8-9. Removing this plug puts the KMX into an e-stop state. In testing, we found that severing just the 2-4 connection is sufficient, meaning only one Signal Relay channel is needed to enable/disable the machine. This will put the machine into an e-stop state, stopping X and Y exes and the spindle from moving. The controller will also go into an obvious error state until the e-stop is rectified.
 
 </details>
 
