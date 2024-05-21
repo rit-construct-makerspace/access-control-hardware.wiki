@@ -34,7 +34,7 @@ The Roland Vinyl Cutter is another machine where a simple power interruption was
 <details>
   <summary>Epilog Fusion Edge Laser Cutter</summary>
 
-##Epilog Fusion Edge Laser Cutter
+## Epilog Fusion Edge Laser Cutter
 
 The SHED has 2 Fusion Edge laser cutters, an Edge 12 and an Edge 24. Both of these draw a low enough current that a simple AC switch is more than sufficient. 
 
@@ -200,7 +200,7 @@ The JET scroll saw is only a 1/16HP motor, so it can easily be interfaced with u
 <details>
   <summary>ShopSabre IS510 CNC Router</summary>
 
-##ShopSabre IS510 CNC Router
+## ShopSabre IS510 CNC Router
 
 The ShopSabre machine is an excellent candidate for a USB switch. Without the keyboard and mouse, there is no way to move/manipulate the machine. 
 
@@ -209,7 +209,7 @@ The ShopSabre machine is an excellent candidate for a USB switch. Without the ke
 <details>
   <summary>ShopBot 5 Axis CNC Router</summary>
 
-##ShopBot 5 Axis CNC Router
+## ShopBot 5 Axis CNC Router
 
 Unknown, todo once the machine is set up
 
