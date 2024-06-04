@@ -28,7 +28,7 @@ The Core itself is not capable of turning on or off equipment on its own. The Co
 
 ## AC Power Switch
 
-The AC Power Switch is the most commonly used switch. This Switch, as the name implies, will interrupt the AC power going to a machine/device. The switch is rated to switch general loads up to 25A at 250VAC, and motors up to 1HP at 120VAC. In addition to switching, the AC Power Switch is capable of powering the system. A monolithic switching regulator taps off of the AC line on the source-facing side, providing an internal 12v rail for the relay's operation, as well as a regulated 5v rail that is passed back to the Core. This setup enables access control to be implemented without needing extra power outlets. 
+The AC Power Switch is the most commonly used switch. This Switch, as the name implies, will interrupt the AC power going to a machine/device. The switch is rated to switch general loads up to 25A at 250VAC, and motors up to 1HP at 120VAC. We do generally derate this switch to only 10A though, mostly limited by the input power connectors we could get. In addition to switching, the AC Power Switch is capable of powering the system. A monolithic switching regulator taps off of the AC line on the source-facing side, providing an internal 12v rail for the relay's operation, as well as a regulated 5v rail that is passed back to the Core. This setup enables access control to be implemented without needing extra power outlets. 
 
 ## Signal Relay Switch
 
