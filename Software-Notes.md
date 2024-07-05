@@ -60,6 +60,7 @@ The Sign In Reader can receive the following message from the computer, and does
 * "a [MachineID] [UID] [0/1]" is a response to a authentication request. 
 * "s [MachineID]" is a request for machine status from a specific machine, so a "s" is sent to that address.
 * "h [MachineID]" is a command to acknowledge the help request on that machine, so a "h" is sent to that address.
+* "d [MachineID]" is a command to deactivate that specific machine, so a "d" is sent. If "@" is put in place of the MachineID, all machines are shut off.
 
 If the Sign In Reader receives a request to send a message type, but it already has that message type queued to send, the system will echo back the message with an "e " in the front. This informs the computer that this message could not be sent at this time. The Sign In Reader will not track how many times a message has failed or needed to be echoed back, it is up to the computer to monitor for that to determine if there is an issue.
 
