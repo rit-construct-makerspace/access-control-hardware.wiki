@@ -20,3 +20,4 @@ Manufacturing Notes: Information on ordering and assembling new access control h
 
 New System Deployment: Guide on deploying new hardware including initial configuration and general machine integration.
 
+Software Notes: Information about the embedded software that runs the system.
