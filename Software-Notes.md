@@ -56,6 +56,11 @@ When receiving wireless messages, the Sign In Reader sends the same "k x" acknow
 * "s..." is a status request, and is immediately passed along to the computer in its entirety, appending the from address to the end.
 * "n [MachineID] [MachineType]" is an indicator that a new machine has logged onto the network. This message is passed along to the computer as-is.
 
+The Sign In Reader can receive the following message from the computer, and does the following. There are no acknowledgements for serial, since it is considered resilient.
+* "a [MachineID] [UID] [0/1]" is a response to a authentication request. 
+* "s [MachineID]" is a request for machine status from a specific machine, so a "s" is sent to that address.
+* "h [MachineID]" is a command to acknowledge the help request on that machine, so a "h" is sent to that address.
+
 In addition to the above serial messages, the Sign In Reader will send a message to the computer when a keycard is tapped on it. This is sent in the form "w [UID]" if it is a valid ID. On the note of NFC...
 
 ## NFC Reader
@@ -64,8 +69,3 @@ For this project, the PN532 was selected as the main NFC reader IC. It was selec
 During startup and after any read (success or failure), a function "NFCStartup" is called. This function checks if it can communicate with the PN532 by checking its version number. If it can't, it attempts to power cycle and try again. If it makes it through 10 power cycles with no luck, it is assumed to be a critical error and the system falls into an error while(1) loop. 
 
 Upon a successful read, the NFC reader checks the ISO UID length received. The IDs used at RIT are expected to be a relatively modern Mifare card, so a 7 byte ID should be returned. If a 4 byte ID is returned, the system automatically rejects that card. Only if the length is correct is it sent to the computer. For ease of processing and transmitting on the Core side, all UIDs are converted from 7 hex values to their binary-equivalent decimal numbers, and appended together to make an (up to) 14 digit number.
-
-The Sign In Reader can receive the following message from the computer, and does the following. There are no acknowledgements for serial, since it is considered resilient.
-* "a [MachineID] [UID] [0/1]" is a response to a authentication request. 
-* "s [MachineID]" is a request for machine status from a specific machine, so a "s" is sent to that address.
-* "h [MachineID]" is a command to acknowledge the help request on that machine, so a "h" is sent to that address.
