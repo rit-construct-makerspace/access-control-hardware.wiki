@@ -50,16 +50,18 @@ The Sign In Reader is intended to act as the center of an Access Control System,
 
 When the Sign In Reader is implemented using V2.0.1 hardware, the system takes advantage of the CBI LEDs on the board to indicate state. 
 
-When receiving wireless messages, the Sign In Reader sends the same "k x" acknowledgement format that the Cores do. The Sign In Reader can accept the following wireless messages, and does the following;
+When receiving wireless messages, the Sign In Reader sends the same "k x" acknowledgement format that the Cores do. When the Sign In Reader receives a message, it sends it directly to the computer, no matter the content. It is intended to be used with the following;
 * "a [MachineID] [UID]" is a request to authenticate a user.
 * "h [MachineID]" is a request for help from a user on that machine. 
-* "s..." is a status request, and is immediately passed along to the computer in its entirety, appending the from address to the end.
-* "n [MachineID] [MachineType]" is an indicator that a new machine has logged onto the network. This message is passed along to the computer as-is.
+* "s..." is a status update.
+* "n [MachineID] [MachineType]" is an indicator that a new machine has logged onto the network.
 
 The Sign In Reader can receive the following message from the computer, and does the following. There are no acknowledgements for serial, since it is considered resilient.
 * "a [MachineID] [UID] [0/1]" is a response to a authentication request. 
 * "s [MachineID]" is a request for machine status from a specific machine, so a "s" is sent to that address.
 * "h [MachineID]" is a command to acknowledge the help request on that machine, so a "h" is sent to that address.
+
+If the Sign In Reader receives a request to send a message type, but it already has that message type queued to send, the system will echo back the message with an "e " in the front. This informs the computer that this message could not be sent at this time. The Sign In Reader will not track how many times a message has failed or needed to be echoed back, it is up to the computer to monitor for that to determine if there is an issue.
 
 In addition to the above serial messages, the Sign In Reader will send a message to the computer when a keycard is tapped on it. This is sent in the form "w [UID]" if it is a valid ID. On the note of NFC...
 
