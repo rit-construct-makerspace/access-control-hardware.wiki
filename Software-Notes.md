@@ -11,6 +11,7 @@ The Core uses a task scheduler to juggle everything that needs to be done. Some 
   * Only checks for cards if in the right mode (Lockout = 0 and AlwaysOn = 0).
   * When new card is detected, reads the card and sends for authentication.
   * Monitors for card to be present, shuts down access when card is removed.
+  * Shutdown has a grace period on it, defined in code. 
 * UpdateInterface: Runs every 50mS, checks for new serial messages from the interface. See the Interface section below for more info.
 * CheckForGateway: Runs every 10 seconds, checks if there is still a connection to the Gateway. If not detected 2 times consecutively, enters an error state. 
   * These checks are not performed when in 
