@@ -1,6 +1,8 @@
 # Core
 
-The software on the Core is some of the most complex. The first thing the Core does is to load configuration settings from the EEPROM. Optional settings in the firmware can make it so default values are loaded, or nothing is loaded and the system tries to mount an EEPROM forever. 
+The software on the Core is some of the most complex. The first thing the Core does is to load configuration settings from the EEPROM. Optional settings in the firmware can make it so default values are loaded, or nothing is loaded and the system tries to mount an EEPROM forever. Once it mounts an EEPROM, it will attempt to connect to the correct switch type (as indicated in the EEPROM) forever. Both of these are blocking operations that will stop the rest of startup from happening. If an Interface is connected, this can be observed by the LED going into a Red-Green-Blue light pattern, its default until told otherwise. 
+
+Once past these two blocking events, the rest of setup is non-blocking. During setup, if there is no interface connected, the system is forced into normal operating mode. One of the last things done during setup is to send a startup message to the Gateway. Until the acknowledge to this startup message is received, the system cannot be used in normal mode. The key switch can be used to set the machine to always on or lockout mode, but setting to normal mode results in a flashing red light and a lockout. The help button also does not work until the first acknowledge of this message. 
 
 _For information on how the NFC reader in the Core works, see the section on the Sign In Reader below. The two work the same, with the only difference being that the Core doesn't take a reading until a card is detected inside._
 
@@ -27,12 +29,13 @@ There are a number of tasks that are enabled as needed, and disabled when comple
     * This message is sent automatically when a session ends
   * If the remote is disabled in EEPROM, then the [RemoteConnected] portion is not included in status messages.
   * If no session has been started since startup, [LastSessionDuration] returns 0.
-  * If no session has been started since startup, [LastID] returns nothing ("").
+  * If no session has been started since startup, [LastID] returns "N/A".
 * TransmitRemote: Command the Remote GPIO to change to a state. Format: "r,[0/1],[MachineID]".
 * TransmitRemoteFail: Send Gateway notification that Core cannot communicate with Remote. Format: "c,[MachineID],[RemoteID]".
 * TransmitTemperature: Send Gateway a warning that the current temperature is too high. Format: "t,[Temperature]"
   * Temperature is sent with up to 3 decimals of precision. 
-* TransmitStartup: TODO: Send initial startup message to the Gateway when first connected. Format: "n,[MachineID],[MachineType]".
+* TransmitStartup: Send initial startup message to the Gateway when first connected. Format: "n,[MachineID],[MachineType]".
+  * This task does not attempt to send a message if the Gateway is not on the network.
 
 Upon receiving a message, a special task "ReceivedCallback" is invoked. This processes the incoming message, and reacts accordingly.
 * The majority of incoming messages are acknowledgements. These take the format "k,x", where x is the message type being acknowledged.
