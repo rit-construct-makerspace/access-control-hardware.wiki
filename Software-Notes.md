@@ -1,72 +1,83 @@
 # Core
 
-The software on the Core is some of the most complex. The first thing the Core does is to load configuration settings from the EEPROM. Optional settings in the firmware can make it so default values are loaded, or nothing is loaded. 
+The software on the Core is some of the most complex. The first thing the Core does is to load configuration settings from the EEPROM. Optional settings in the firmware can make it so default values are loaded, or nothing is loaded and the system tries to mount an EEPROM forever. 
 
 _For information on how the NFC reader in the Core works, see the section on the Sign In Reader below. The two work the same, with the only difference being that the Core doesn't take a reading until a card is detected inside._
 
-After setup, there are a number of tasks that the Core always runs:
-* TaskCheckCard: Executed every 50mS, checks for a new inserted card, and if so, reads it and asks for authentication. Also monitors if a card has been removed and shuts things down if needed. If remote GPIO is enabled, removing the card sends a command to turn that off.
-* TaskUpdateInterface: Executed every 50mS, checks for updates from the Interface (if one is connected), and acts on it accordingly.
-* TaskCheckForGateway: Executed every 10 seconds, checks for connection to the Gateway. If no connection is on 2 consecutive checks;
-  * in normal mode without a card inserted; sets the machine into lockout/error mode, stopping new card reads
-  * in normal mode with a card inserted, allows the current session to continue until card is removed, then enters lockout/error mode.
-  * in always-on or lockout mode, continues as normal.
+The Core uses a task scheduler to juggle everything that needs to be done. Some of these tasks are always running;
+* CheckCard: Runs every 100mS, handles everything regarding cards. 
+  * Only checks for cards if in the right mode (Lockout = 0 and AlwaysOn = 0).
+  * When new card is detected, reads the card and sends for authentication.
+  * Monitors for card to be present, shuts down access when card is removed.
+* UpdateInterface: Runs every 50mS, checks for new serial messages from the interface. See the Interface section below for more info.
+* CheckForGateway: Runs every 10 seconds, checks if there is still a connection to the Gateway. If not detected 2 times consecutively, enters an error state. 
+  * These checks are not performed when in 
+* CheckRemote: Runs every 5 seconds, checks if too many consecutive messages to the Remote have failed. If so, stops trying and sends a warning to the Gateway that there may be a problem.
+* CheckTemperature: Runs every second, checks the temperature reported by all connected temperature sensors (usually Switch and Core).
+  * If any temperature exceeds the warning temperature (default 60C), a message is sent to the Gateway.
+  * If any temperature exceeds the error temperature (default 70C), the system enters an error state.
 
-There are also some tasks that are only enabled when needed. These all relate to transmitting messages, and have a time interval of 1 second. They are disabled when the proper acknowledge is received. This means the system will continue to try and send the message once per second until successful.
-* TaskCallForHelp: Transmit press of help button
-  * Help message is "h [MachineID]"
-* TaskTransmitRemote: Sends the current switch state to the remote GPIO, if present. This message will fail out after 5 failed attempts. 
-  * Remote message is "r [SwitchState]"
-* TaskTransmitAccess: Sends a request to the gateway to authenticate an ID
-  * Access message is "a [MachineID] [UID]"
-* TaskTransmitStatus: Sends a status report to the gateway when first turned on, when a session ends, and when prompted.
-  * On startup, message is "s [MachineID] [SwitchState] [Lockout] [AlwaysOn] [RemoteConnected (if enabled)]
-  * On request or session end, message is "s [MachineID] [SwitchState] [Lockout] [AlwaysOn] [CardPresent] [UID (if card present)] [SessionDuration or LastSessionDuration (depending on if currently in a session)] [Remote Connected (if enabled)]"
+There are a number of tasks that are enabled as needed, and disabled when complete. These are mostly used as a way to automate retrying to send messages once a second until an acknowledge is received. They are as follows;
+* TransmitAccess: Send request for authentication to Gateway. Format "a,[MachineID],[UID]"
+* TransmitHelp: Send Gateway notification that help button has been pressed. Format "h,[MachineID]"
+* TransmitStatus: Send Gateway a status report. Format changes depending on the state of the system;
+  * First status report, sent during startup: "s,[MachineID],[SwitchState],[Lockout],[AlwaysOn],[RemoteConnected]" TODO remove this
+  * Format: "s,[MachineID],[SwitchState],[Lockout],[AlwaysOn],[CardPresent],[CurrentID],[OnDuration],[Temperature],[RemoteConnected]"
+  * If there isn't an active session, [CurrentID] is the last ID, and [OnDuration] is the last session's duration.
+    * This message is sent automatically when a session ends
+  * If the remote is disabled in EEPROM, then the [RemoteConnected] portion is not included in status messages.
+  * If no session has been started since startup, [LastSessionDuration] returns 0.
+  * If no session has been started since startup, [LastID] returns nothing ("").
+* TransmitRemote: Command the Remote GPIO to change to a state. Format: "r,[0/1],[MachineID]".
+* TransmitRemoteFail: Send Gateway notification that Core cannot communicate with Remote. Format: "c,[MachineID],[RemoteID]".
+* TransmitTemperature: Send Gateway a warning that the current temperature is too high. Format: "t,[Temperature]"
+  * Temperature is sent with up to 3 decimals of precision. 
+* TransmitStartup: TODO: Send initial startup message to the Gateway when first connected. Format: "n,[MachineID],[MachineType]".
 
-There are a few wireless outputs from the Core not associated with scheduled tasks; 
-* "n [MachineID]" is sent when a device first detects a connection to the Gateway, as a way to indicate logon. 
-* Acknowledgements are sent to the device that sent the message, and take the form "k x", where x is the message type identifier that was sent.
-
-If configured to use Remote GPIO, the Core will monitor how many attempts are made to send it a message. If 5 consecutive attempts fail, it will stop trying and alert the Gateway of this failure with the message; "c [MachineID] [RemoteID]".
-
-If the temperature in the Core or Switch gets above 60C, a warning will be sent to the Gateway. If it gets above 70C, the Core sends a warning and enters an error state. This warning is in the format "t [MachineID] [Temperature]".
-
-The Core can receive a number of messages;
-* Acknowledges are the most common form of message, and take the format "k x", where x is the message type identifier that was sent. For instance, an acknowledgement from the gateway that it received an access request would be "k a", or one confirming the help button was pressed would be "k h". The exception to this rule is the new device logon, which simply checks for a message starting with "k" and doesn't care otherwise. The system does not check/care that the acknowledgement came from the target device, so prevent sending spurious acknowledges. 
-* "a [MachineID] [UID] [0/1]" is a response to a request for authentication. 0/1 is a yes/no. The system also checks that the UIDs still match before granting access.
-* "s" is a request for a status report.
-* "h" is the _Help is on the way!_ message. This is a way for the shop staff to inform a user that they are responding to their assistance request. When received, it turns the flashing blue light on the Interface solid.
-* "d" is a remote disable command. This immediately ends an ongoing session, and puts the machine into a lockout/error state. This command can come from any device on the network. This state cannot be reversed without either power cycling, or using the keys to set a new state.
+Upon receiving a message, a special task "ReceivedCallback" is invoked. This processes the incoming message, and reacts accordingly.
+* The majority of incoming messages are acknowledgements. These take the format "k,x", where x is the message type being acknowledged.
+  * Example: If we send an authentication request ("a,[MachineID],[UID]") to the gateway, we'd expect a response of "k,a".
+  * When an acknowledgement is received, the corresponding task for that message type is disabled. 
+* If the message received was not an acknowledgement, we send our own. This takes the same format, "k,x".
+* If the message starts with "a", we know it is a response to an authentication request.
+  * Format: "a,[MachineID],[UID],[0/1]"
+  * UID is returned so the Core can check that the same card is still present from when the request was made
+  * If the UIDs match, the authentication value is a 1, and the system is not in Lockout, then the switch is turned on and the Interface updated.
+* If the message starts with an "s", we know it is a request for a status update.
+  * No matter who requested the status update, it is always sent to the Gateway.
+  * This enables the task TransmitStatus.
+* If the message starts with an "h", we know it is a staff acknowledgement of the help button.
+  * This is different from a message acknowledgement, that just means the Gateway got our request for help.
+  * This message means to tell the user "Help is on the way!"
+  * If present, the interface lights should switch from blinking blue to solid blue.
+* If the message starts with a "d", we know it is a request to remotely disable the system.
+  * The system immediately enters a lockout state, and the Switch is turned off.
+  * This can only be released by using the keys on the interface, or power cycling the system.
 
 ## Core Interface
 
 The Core connects via RS323 to an Interface, and can send/receive data. Since Serial is considered resilient, there are no acknowledges. The Interface checks for the following commands every 100 milliseconds;
 * "c" requests the current state of the key switch. Normally the state only sends on a change, this is useful for initial setup though.
-* "l x" requests the LED be set to pattern x. The patterns are hard-coded in the Interface. It will maintain that animation until told otherwise. The Interface initializes with animation "1", which is cycling red-green-blue. If this animation persists, it is usually a sign that initialization of the Core failed. 
-* "b x" requests the buzzer play pattern x. The patterns are hard-coded in the Interface. when the pattern ends, it will return to no noise.
+* "l,x" requests the LED be set to pattern x. The patterns are hard-coded in the Interface. It will maintain that animation until told otherwise. The Interface initializes with animation "1", which is cycling red-green-blue. If this animation persists, it is usually a sign that initialization of the Core failed. 
+* "b,x" requests the buzzer play pattern x. The patterns are hard-coded in the Interface. when the pattern ends, it will return to no noise.
 
 The Interface has the following possible transmissions to the Core;
-* "i b x" indicates the button has changed to state x (0 or 1).
-* "i k x" indicates the key switch has changed to state x (0, 1, 2). This is also the response to "c".
+* "i,b,x" indicates the button has changed to state x (0 or 1).
+* "i,k,x" indicates the key switch has changed to state x (0, 1, 2). This is also the response to "c".
 
 # Sign In Reader
 The Sign In Reader is intended to act as the center of an Access Control System, and is also commonly referred to as the Gateway. It is the point of contact between the wireless mesh network, and the computer that handles interpreting and responding to commands, parsing serial outputs from the Sign In Reader. The Sign In Reader doubles as a way for users to sign into the lab, by tapping their NFC ID. 
 
 When the Sign In Reader is implemented using V2.0.1 hardware, the system takes advantage of the CBI LEDs on the board to indicate state. 
 
-When receiving wireless messages, the Sign In Reader sends the same "k x" acknowledgement format that the Cores do. When the Sign In Reader receives a message, it sends it directly to the computer, no matter the content. It is intended to be used with the following;
-* "a [MachineID] [UID]" is a request to authenticate a user.
-* "h [MachineID]" is a request for help from a user on that machine. 
-* "s..." is a status update, and depending on the type of status update can have different forms.
-* "n [MachineID] [MachineType]" is an indicator that a new machine has logged onto the network.
-* "c [MachineID] [RemoteID]" is an indicator from [MachineID] that it could not connect to its assigned Remote GPIO, [RemoteID].
-* "t [MachineID] [Temperature]" is an indicator from [MachineID] that the temperature of either the core or the switch has exceeded a preset limit. 
+When receiving wireless messages, the Sign In Reader sends the same "k x" acknowledgement format that the Cores do. When the Sign In Reader receives a message, it sends it directly to the computer, no matter the content. See the Core documentation for the standard messages expected.
 
 The Sign In Reader can receive the following message from the computer, and does the following. There are no acknowledgements for serial, since it is considered resilient.
-* "a [MachineID] [UID] [0/1]" is a response to a authentication request. 
-* "s [MachineID]" is a request for machine status from a specific machine, so a "s" is sent to that address.
-* "h [MachineID]" is a command to acknowledge the help request on that machine, so a "h" is sent to that address.
-* "d [MachineID]" is a command to deactivate that specific machine, so a "d" is sent. If "@" is put in place of the MachineID, all machines are shut off.
+* "a,[MachineID],[UID],[0/1]" is a response to a authentication request. 
+* "s,[MachineID]" is a request for machine status from a specific machine, so a "s" is sent to that address.
+* "h,[MachineID]" is a command to acknowledge the help request on that machine, so a "h" is sent to that address.
+* "d,[MachineID]" is a command to deactivate that specific machine, so a "d" is sent to that address. 
+  * If "@" is put in place of the MachineID, all machines are shut off using a broadcast of "d".
 
 If the Sign In Reader receives a request to send a message type, but it already has that message type queued to send, the system will echo back the message with an "e " in the front. This informs the computer that this message could not be sent at this time. 
 
