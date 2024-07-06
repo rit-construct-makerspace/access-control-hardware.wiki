@@ -64,7 +64,9 @@ The Sign In Reader can receive the following message from the computer, and does
 
 If the Sign In Reader receives a request to send a message type, but it already has that message type queued to send, the system will echo back the message with an "e " in the front. This informs the computer that this message could not be sent at this time. The Sign In Reader will not track how many times a message has failed or needed to be echoed back, it is up to the computer to monitor for that to determine if there is an issue.
 
-In addition to the above serial messages, the Sign In Reader will send a message to the computer when a keycard is tapped on it. This is sent in the form "w [UID]" if it is a valid ID. On the note of NFC...
+In addition to the above serial messages, the Sign In Reader will send a message to the computer when a keycard is tapped on it. This is sent in the form "w [UID]" if it is a valid ID. The system will hold until it gets a response of "w x", meaning the card is invalid (0) or valid (1). 
+
+On the note of NFC...
 
 ## NFC Reader
 For this project, the PN532 was selected as the main NFC reader IC. It was selected for its prevalence and software support in the hobbyist world, making it easy to build around. It was implemented by using off-the-shelf modules that incorporate the IC, supporting components, and the antenna for faster development. These modules proved to be somewhat finicky though, requiring constant restarts and re-attempts to communicate with them. Therefore, a routine was developed to restart the reader periodically.
