@@ -66,7 +66,7 @@ The Interface has the following possible transmissions to the Core;
 * "i,k,x" indicates the key switch has changed to state x (0, 1, 2). This is also the response to "c".
 
 # Sign In Reader
-The Sign In Reader is intended to act as the center of an Access Control System, and is also commonly referred to as the Gateway. It is the point of contact between the wireless mesh network, and the computer that handles interpreting and responding to commands, parsing serial outputs from the Sign In Reader. The Sign In Reader doubles as a way for users to sign into the lab, by tapping their NFC ID. 
+The center of an Access Control Zone is called the Gateway. the Gateway acts as the root of the mesh network, and serves as an interface between the devices on the mesh and a computer that interfaces with the rest of Access Control (databases, etc.). While the Gateway can be any ESP32-based device with a connection to a computer, in most implementations this job is given to the Sign In Reader. The Sign In Reader doubles as a way for users to sign into the lab, by tapping their NFC ID. 
 
 When the Sign In Reader is implemented using V2.0.1 hardware, the system takes advantage of the CBI LEDs on the board to indicate state. 
 
