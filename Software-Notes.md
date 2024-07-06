@@ -23,9 +23,13 @@ There are also some tasks that are only enabled when needed. These all relate to
   * On startup, message is "s [MachineID] [SwitchState] [Lockout] [AlwaysOn] [RemoteConnected (if enabled)]
   * On request or session end, message is "s [MachineID] [SwitchState] [Lockout] [AlwaysOn] [CardPresent] [UID (if card present)] [SessionDuration or LastSessionDuration (depending on if currently in a session)] [Remote Connected (if enabled)]"
 
-There are two wireless outputs from the Core not associated with scheduled tasks; 
+There are a few wireless outputs from the Core not associated with scheduled tasks; 
 * "n [MachineID]" is sent when a device first detects a connection to the Gateway, as a way to indicate logon. 
 * Acknowledgements are sent to the device that sent the message, and take the form "k x", where x is the message type identifier that was sent.
+
+If configured to use Remote GPIO, the Core will monitor how many attempts are made to send it a message. If 5 consecutive attempts fail, it will stop trying and alert the Gateway of this failure with the message; "c [MachineID] [RemoteID]".
+
+If the temperature in the Core or Switch gets above 60C, a warning will be sent to the Gateway. If it gets above 70C, the Core sends a warning and enters an error state. This warning is in the format "t [MachineID] [Temperature]".
 
 The Core can receive a number of messages;
 * Acknowledges are the most common form of message, and take the format "k x", where x is the message type identifier that was sent. For instance, an acknowledgement from the gateway that it received an access request would be "k a", or one confirming the help button was pressed would be "k h". The exception to this rule is the new device logon, which simply checks for a message starting with "k" and doesn't care otherwise. The system does not check/care that the acknowledgement came from the target device, so prevent sending spurious acknowledges. 
@@ -53,9 +57,10 @@ When the Sign In Reader is implemented using V2.0.1 hardware, the system takes a
 When receiving wireless messages, the Sign In Reader sends the same "k x" acknowledgement format that the Cores do. When the Sign In Reader receives a message, it sends it directly to the computer, no matter the content. It is intended to be used with the following;
 * "a [MachineID] [UID]" is a request to authenticate a user.
 * "h [MachineID]" is a request for help from a user on that machine. 
-* "s..." is a status update.
+* "s..." is a status update, and depending on the type of status update can have different forms.
 * "n [MachineID] [MachineType]" is an indicator that a new machine has logged onto the network.
 * "c [MachineID] [RemoteID]" is an indicator from [MachineID] that it could not connect to its assigned Remote GPIO, [RemoteID].
+* "t [MachineID] [Temperature]" is an indicator from [MachineID] that the temperature of either the core or the switch has exceeded a preset limit. 
 
 The Sign In Reader can receive the following message from the computer, and does the following. There are no acknowledgements for serial, since it is considered resilient.
 * "a [MachineID] [UID] [0/1]" is a response to a authentication request. 
