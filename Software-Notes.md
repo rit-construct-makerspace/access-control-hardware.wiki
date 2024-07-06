@@ -7,7 +7,7 @@ _For information on how the NFC reader in the Core works, see the section on the
 After setup, there are a number of tasks that the Core always runs:
 * TaskCheckCard: Executed every 50mS, checks for a new inserted card, and if so, reads it and asks for authentication. Also monitors if a card has been removed and shuts things down if needed. If remote GPIO is enabled, removing the card sends a command to turn that off.
 * TaskUpdateInterface: Executed every 50mS, checks for updates from the Interface (if one is connected), and acts on it accordingly.
-* TaskCheckForGateway: Executed every 3 seconds, checks for connection to the Gateway. If no connection is found;
+* TaskCheckForGateway: Executed every 10 seconds, checks for connection to the Gateway. If no connection is on 2 consecutive checks;
   * in normal mode without a card inserted; sets the machine into lockout/error mode, stopping new card reads
   * in normal mode with a card inserted, allows the current session to continue until card is removed, then enters lockout/error mode.
   * in always-on or lockout mode, continues as normal.
@@ -15,7 +15,7 @@ After setup, there are a number of tasks that the Core always runs:
 There are also some tasks that are only enabled when needed. These all relate to transmitting messages, and have a time interval of 1 second. They are disabled when the proper acknowledge is received. This means the system will continue to try and send the message once per second until successful.
 * TaskCallForHelp: Transmit press of help button
   * Help message is "h [MachineID]"
-* TaskTransmitRemote: Sends the current switch state to the remote GPIO, if present.
+* TaskTransmitRemote: Sends the current switch state to the remote GPIO, if present. This message will fail out after 5 failed attempts. 
   * Remote message is "r [SwitchState]"
 * TaskTransmitAccess: Sends a request to the gateway to authenticate an ID
   * Access message is "a [MachineID] [UID]"
@@ -55,6 +55,7 @@ When receiving wireless messages, the Sign In Reader sends the same "k x" acknow
 * "h [MachineID]" is a request for help from a user on that machine. 
 * "s..." is a status update.
 * "n [MachineID] [MachineType]" is an indicator that a new machine has logged onto the network.
+* "c [MachineID] [RemoteID]" is an indicator from [MachineID] that it could not connect to its assigned Remote GPIO, [RemoteID].
 
 The Sign In Reader can receive the following message from the computer, and does the following. There are no acknowledgements for serial, since it is considered resilient.
 * "a [MachineID] [UID] [0/1]" is a response to a authentication request. 
