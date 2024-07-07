@@ -59,7 +59,7 @@ Upon receiving a message, a special task "ReceivedCallback" is invoked. This pro
 
 ## Core Interface
 
-The Core connects via RS323 to an Interface, and can send/receive data. Since Serial is considered resilient, there are no acknowledges. The Interface checks for the following commands every 100 milliseconds;
+The Core connects via RS323 to an Interface, and can send/receive data. Since Serial is considered resilient, there are no acknowledges. The Interface checks for the following commands every 5 milliseconds;
 * "c" requests the current state of the key switch. Normally the state only sends on a change, this is useful for initial setup though.
 * "l,x" requests the LED be set to pattern x. The patterns are hard-coded in the Interface. It will maintain that animation until told otherwise. The Interface initializes with animation "1", which is cycling red-green-blue. If this animation persists, it is usually a sign that initialization of the Core failed. 
 * "b,x" requests the buzzer play pattern x. The patterns are hard-coded in the Interface. when the pattern ends, it will return to no noise.
