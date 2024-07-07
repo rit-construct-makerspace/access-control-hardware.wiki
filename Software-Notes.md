@@ -63,6 +63,7 @@ The Core connects via RS323 to an Interface, and can send/receive data. Since Se
 * "c" requests the current state of the key switch. Normally the state only sends on a change, this is useful for initial setup though.
 * "l,x" requests the LED be set to pattern x. The patterns are hard-coded in the Interface. It will maintain that animation until told otherwise. The Interface initializes with animation "1", which is cycling red-green-blue. If this animation persists, it is usually a sign that initialization of the Core failed. 
 * "b,x" requests the buzzer play pattern x. The patterns are hard-coded in the Interface. when the pattern ends, it will return to no noise.
+* "r" and "t" block and play special tunes. A serial message is sent when complete. 
 
 The Interface has the following possible transmissions to the Core;
 * "i,b,x" indicates the button has changed to state x (0 or 1).
