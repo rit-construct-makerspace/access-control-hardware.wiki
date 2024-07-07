@@ -75,6 +75,8 @@ When the Sign In Reader is implemented using V2.0.1 hardware, the system takes a
 
 When receiving wireless messages, the Sign In Reader sends the same "k x" acknowledgement format that the Cores do. When the Sign In Reader receives a message, it sends it directly to the computer, no matter the content. See the Core documentation for the standard messages expected.
 
+One reserved message type is "p,", this is a special debug message. When the computer receives a message with a "p" at the front, it is an indicator to print the rest of the message to the lab staff's console. This is a good way to send error messages or to alert to anomalies the code wouldn't expect. For example, if the Core is set to AlwaysOn mode, but the Switch is turned off, it will automatically correct it but it may also want to notify someone that there may be a code issue. 
+
 The Sign In Reader can receive the following message from the computer, and does the following. There are no acknowledgements for serial, since it is considered resilient.
 * "a,[MachineID],[UID],[0/1]" is a response to a authentication request. 
 * "s,[MachineID]" is a request for machine status from a specific machine, so a "s" is sent to that address.
