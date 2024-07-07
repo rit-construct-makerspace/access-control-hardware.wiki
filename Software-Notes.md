@@ -56,6 +56,7 @@ Upon receiving a message, a special task "ReceivedCallback" is invoked. This pro
   * If present, the interface lights should switch from blinking blue to solid blue.
 * If the message starts with a "d", we know it is a request to remotely disable the system.
   * The system immediately enters a lockout state, and the Switch is turned off.
+  * If an Interface is present, the LEDs will flash red and a buzzer sound.
   * This can only be released by using the keys on the interface, or power cycling the system.
 
 ## Core Interface
