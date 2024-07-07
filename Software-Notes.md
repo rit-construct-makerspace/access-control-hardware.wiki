@@ -32,7 +32,7 @@ There are a number of tasks that are enabled as needed, and disabled when comple
   * Status reports can be requested over the network, or are automatically generated on special events (session ending, key switch changing, etc.).
   * Every time TransmitStatus is called, it re-acquires all the data in the message. So the data is always fresh, even if the task was enabled a while ago and has been having issues sending.
 * TransmitRemote: Command the Remote GPIO to change to a state. Format: "r,[0/1],[MachineID]".
-* TransmitRemoteFail: Send Gateway notification that Core cannot communicate with Remote. Format: "c,[MachineID],[RemoteID]".
+* TransmitRemoteFail: Send Gateway notification that Core cannot communicate with Remote. Format: "g,[MachineID],[RemoteID]".
 * TransmitTemperature: Send Gateway a warning that the current temperature is too high. Format: "t,[Temperature]"
   * Temperature is sent with up to 3 decimals of precision. 
 * TransmitStartup: Send initial startup message to the Gateway when first connected. Format: "n,[MachineID],[MachineType]".
