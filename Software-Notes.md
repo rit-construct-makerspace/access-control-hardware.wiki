@@ -82,6 +82,8 @@ The Sign In Reader can receive the following message from the computer, and does
 * "h,[MachineID]" is a command to acknowledge the help request on that machine, so a "h" is sent to that address.
 * "d,[MachineID]" is a command to deactivate that specific machine, so a "d" is sent to that address. 
   * If "@" is put in place of the MachineID, all machines are shut off using a broadcast of "d".
+* "c" is a Serial check. Returns "y".
+  * This allows the computer to scan through all connected COM devices and determine which is the Gateway automatically. 
 
 If the Sign In Reader receives a request to send a message type, but it already has that message type queued to send, the system will echo back the message with an "e " in the front. This informs the computer that this message could not be sent at this time. 
 
