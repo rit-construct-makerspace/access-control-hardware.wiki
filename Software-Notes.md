@@ -29,7 +29,7 @@ There are a number of tasks that are enabled as needed, and disabled when comple
   * If the remote is disabled in EEPROM, then the [RemoteConnected] portion is not included in status messages.
   * If no session has been started since startup, [LastSessionDuration] returns 0.
   * If no session has been started since startup, [LastID] returns "N/A".
-  * Status reports can be requested over the network, or are automatically generated on key events (session ending, key switch changing, etc.).
+  * Status reports can be requested over the network, or are automatically generated on special events (session ending, key switch changing, etc.).
 * TransmitRemote: Command the Remote GPIO to change to a state. Format: "r,[0/1],[MachineID]".
 * TransmitRemoteFail: Send Gateway notification that Core cannot communicate with Remote. Format: "c,[MachineID],[RemoteID]".
 * TransmitTemperature: Send Gateway a warning that the current temperature is too high. Format: "t,[Temperature]"
