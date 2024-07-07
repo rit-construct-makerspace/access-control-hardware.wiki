@@ -11,7 +11,7 @@ The Core uses a task scheduler to juggle everything that needs to be done. Some 
   * Only checks for cards if in the right mode (Lockout = 0 and AlwaysOn = 0).
   * When new card is detected, reads the card and sends for authentication.
   * Monitors for card to be present, shuts down access when card is removed.
-  * Shutdown has a grace period on it, defined in code. 
+  * Shutdown has a grace period on it, defined in code. If a card is re-inserted during that time, doesn't turn off or re-run authentication.
 * UpdateInterface: Runs every 50mS, checks for new serial messages from the interface. See the Interface section below for more info.
 * CheckForGateway: Runs every 10 seconds, checks if there is still a connection to the Gateway. If not detected 2 times consecutively, enters an error state. 
   * These checks are not performed when in 
@@ -24,7 +24,6 @@ There are a number of tasks that are enabled as needed, and disabled when comple
 * TransmitAccess: Send request for authentication to Gateway. Format "a,[MachineID],[UID]"
 * TransmitHelp: Send Gateway notification that help button has been pressed. Format "h,[MachineID]"
 * TransmitStatus: Send Gateway a status report. Format changes depending on the state of the system;
-  * First status report, sent during startup: "s,[MachineID],[SwitchState],[Lockout],[AlwaysOn],[RemoteConnected]" TODO remove this
   * Format: "s,[MachineID],[SwitchState],[Lockout],[AlwaysOn],[CardPresent],[CurrentID],[OnDuration],[Temperature],[RemoteConnected]"
   * If there isn't an active session, [CurrentID] is the last ID, and [OnDuration] is the last session's duration.
     * This message is sent automatically when a session ends
@@ -85,9 +84,11 @@ The Sign In Reader can receive the following message from the computer, and does
 * "c" is a Serial check. Returns "y".
   * This allows the computer to scan through all connected COM devices and determine which is the Gateway automatically. 
 
+The Sign In Reader will send a message every 50mS to the computer, indicating that it is ready to receive. The Sign In Reader will hold for a response, so the computer must respond promptly. If the computer has nothing to send, it can reply with any invalid response ("q" is reserved for situations like this) to indicate nothing to send. If the computer does have something to send, it can read the message from the Sign In Reader to know which transmit buffers are currently open to receive new messages. The message takes the format "b,x,y,z,a", with b indicating the message type, and x, y, z, and a being 0/1 showing if message type a, s, h, or d respectively are able to be sent. A 1 indicates the buffer currently has something in it, so sending a new message of that type is not allowed. 
+
 If the Sign In Reader receives a request to send a message type, but it already has that message type queued to send, the system will echo back the message with an "e " in the front. This informs the computer that this message could not be sent at this time. 
 
-If the Sign In Reader fails to send a message 5 times, it will abort it. The message is sent back to the computer with an "f " at the front. This informs the computer that it could not send this message. 
+If the Sign In Reader fails to send a message 5 times, it will abort it. The message is sent back to the computer with an "f " at the front. This informs the computer that it could not send this message, likely due to a mesh failure.
 
 In addition to the above serial messages, the Sign In Reader will send a message to the computer when a keycard is tapped on it. This is sent in the form "w [UID]" if it is a valid ID. The system will hold until it gets a response of "w x", meaning the card is invalid (0) or valid (1), and play a corresponding tone. Alternatively, responding with a "w" followed by anything else will simply not play a tone and continue on. 
 
