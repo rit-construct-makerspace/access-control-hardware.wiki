@@ -14,7 +14,7 @@ The Core uses a task scheduler to juggle everything that needs to be done. Some 
   * Shutdown has a grace period on it, defined in code. If a card is re-inserted during that time, doesn't turn off or re-run authentication.
 * UpdateInterface: Runs every 50mS, checks for new serial messages from the interface. See the Interface section below for more info.
 * CheckForGateway: Runs every 10 seconds, checks if there is still a connection to the Gateway. If not detected 2 times consecutively, enters an error state. 
-  * These checks are not performed when in 
+  * This check is only performed when in normal mode and there isn't a card inserted.
 * CheckRemote: Runs every 5 seconds, checks if too many consecutive messages to the Remote have failed. If so, stops trying and sends a warning to the Gateway that there may be a problem.
 * CheckTemperature: Runs every second, checks the temperature reported by all connected temperature sensors (usually Switch and Core).
   * If any temperature exceeds the warning temperature (default 60C), a message is sent to the Gateway.
