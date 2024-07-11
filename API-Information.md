@@ -1,0 +1,108 @@
+All devices in the Access Control system can communicate back to the central Access Control Server/Database through JSON-based REST API messages. The following messages are used by the Access Control Hardware. All messages contain the parameters "type" and "machine", used to indicate the type of message and the unique machine ID that it originated from. These are echoed back from the Server when responding. Due to processing limitations, the Access Control Hardware must always initiate communication, it is not possible for the Server to ping devices or ask for data. 
+
+# Data Notes
+* Unless otherwise stated, all data is assumed Strings up to 32 characters long comprised of ASCII characters 0x20 through 0x7E (all "regular" characters).
+* [MachineID] is the unique machine identifier.
+* [Zone] is the name for the area that the machine is deployed in. 
+* [UID] is a 14 char String (AABBCCDDEEFFGG). It is the MiFare/ISO UID represented in hexadecimal. 
+* [InSystem] is a bool, with 1 representing that the UID is in the Database, and a 0 representing not. 
+* [MachineType] is a String representing the machine's type (non-exclusive), used for determining permission to use. 
+* [NeedsWelcome] is a bool, representing that this machine can only be accessed if the user has signed in first. 1 for yes, 0 for no.
+* [Allowed] is a bool, representing if a user is permitted to use that machine. 1 for yes, 0 for no.
+* [Temperature]  is the highest temperature from any sensors in an Access Control system. It is a String with 2 decimals of precision (XX.XX) and no trailing or leading zeros. Numbers below 0 are sent as just 0. 
+* [State] is the current state of a machine. Options are;
+  * Idle: Machine is in normal mode and no session is active.
+  * Active: Machine is in normal mode and a session is active.
+  * Lockout: Machine is in a lockout state.
+  * AlwaysOn: Machine has been set to be always on.
+* [SessionTime] can represent 2 different things. If there system's state is Active, it will be how long the current session has been going on for. If the machine is Idle, Lockout, or AlwaysOn it will return the length of the last session. If the machine has not yet had a session, it will return 0. This is a number, in seconds. 
+* [StateUID] is formatted the same as [UID]. When the machine is Active, it will show the UID of the current user. If the machine is Idle, AlwaysOn, or Lockout, it will show the UID of the last user. If the machine has not yet had a user, it will return all 0s. 
+* [Source] is the reason for a status message to be sent. Options are;
+  * Scheduled: The normal amount of time has elapsed between messages
+  * SessionStart: A new session has been started.
+  * SessionEnd: A session has ended.
+  * StateChange: The system has had its state overidden to/from AlwaysOn or Lockout (usually means someone flipped the switch, but could also be an internal error has forced the system into Lockout).
+  * Startup: The system has just powered on.
+  * Temperature: The system has exceeded an internally-defined temperature warning on one of its sensors. This message is only sent once as it exceeds the threshold, however a machine may have multiple thresholds (e.g. a "warning" threshold, and a "shutdown" threshold). The message for this threshold is not sent again unless the system drops below the threshold, or is power-cycled. 
+  * Error: Sent after a Message to provide information on the system to help in debugging.
+* [Frequency] is how often a system is supposed to send status messages, in whole-number seconds. When the Server responds to a device with this number, it can modify it from what the device reported to set a new frequency. A frequency of 0 means to stop sending time-based status messages, and a frequency of 1 means to send messages at the internally-programmed rate. Other numbers are the number of seconds between reports. 
+* [Message] is a String of unknown length, containing a plaintext error message that should be logged to be investigated as a bug. 
+
+# Welcome
+
+The Welcome message is the only message type sent by the Sign-In Reader. It is used to indicate to the Server that user [MiFare UID] has signed in to the area [Zone]. This is used both for analytics, as well as to give the option that a user must sign in to the lab before using a machine. A 0 or 1 is sent back to the Sign In Reader to indicate to it if the ID exists in the database. This is then used to beep a confirmation/denial, letting the user know it is OK to proceed. 
+
+## Format:
+* Type: Welcome
+* Machine: [MachineID]
+* Zone: [Zone]
+* UID: [UID]
+
+## Response:
+* Type: Welcome
+* Machine: [MachineID]
+* Status: [InSystem]
+
+# Authorization
+
+Authorization is the most important message type. This is used by the Core to check if a user is permitted to use their machine. 
+
+## Format:
+* Type: Authorization
+* Machine: [MachineID]
+* MachineType: [MachineType]
+* Zone: [Zone]
+* NeedsWelcome: [NeedsWelcome]
+* UID: [UID]
+
+## Response:
+* Type: Authorization
+* Machine: [MachineID]
+* UID: [UID]
+* Allowed: [Allowed]
+
+# Status
+
+Status is a standard message sent periodically by the Cores when they are online, to tell the Server of their state. These messages are sent on a set time interval, as well as automatically on important events (machine coming online, session starting/ending, override state change, etc.). The frequency of messages being sent is defined in the device's configuration EEPROM, however the Server can send a new frequency to the system and it will adopt that until power cycled or told otherwise. A frequency of 0 means to stop sending time-based status messages, and a frequency of 1 means to send messages at the internally-programmed rate.
+
+## Format:
+* Type: Status
+* Machine: [MachineID]
+* MachineType: [MachineType]
+* Zone: [Zone]
+* Temp: [Temperature]
+* State: [State]
+* UID: [StateUID]
+* Time: [SessionTime]
+* Source: [Source]
+* Frequency: [Frequency]
+
+## Response:
+* Type: Status
+* Machine: [MachineID]
+* Frequency: [Frequency]
+
+# Message
+
+Message is a rarely-used message type, that allows the device to send plaintext reports to the Server. These are mostly used for debugging and to report unexpected errors/states. 
+
+## Format:
+* Type: Message
+* Machine: [MachineID]
+* Message: [Message]
+
+## Response: 
+* Type: Message
+* Machine: [MachineID]
+
+# Check
+
+Check is a simple message type, used by Access Control Hardware to check that it still has a connection to the Server periodically. This message type is not sent if other recent calls returned correctly. So, it is really only used if the Status messages are turned off or set to a very low interval. 
+
+## Format: 
+* Type: Check
+* Machine: [MachineID]
+
+## Response: 
+* Type: Check
+* Machine: [MachineID]
