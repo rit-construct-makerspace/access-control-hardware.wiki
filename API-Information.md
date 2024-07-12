@@ -60,6 +60,7 @@ Status is a standard message sent periodically by the Cores when they are online
 
 ## Format:
 PUT to example.com/api/status/[MachineID]
+
 JSON Document
 * Type: Status
 * Machine: [MachineID]
