@@ -15,7 +15,7 @@ All devices in the Access Control system can communicate back to the central Acc
   * Active: Machine is in normal mode and a session is active.
   * Lockout: Machine is in a lockout state.
   * AlwaysOn: Machine has been set to be always on.
-* [SessionTime] can represent 2 different things. If there system's state is Active, it will be how long the current session has been going on for. If the machine is Idle, Lockout, or AlwaysOn it will return the length of the last session. If the machine has not yet had a session, it will return 0. This is a number, in seconds. 
+* [SessionTime] can represent 2 different things. If the system's state is Active, it will be how long the current session has been going on for. If the machine is Idle, Lockout, or AlwaysOn it will return the length of the last session. If the machine has not yet had a session, it will return 0. This is a number, in seconds. 
 * [StateUID] is formatted the same as [UID]. When the machine is Active, it will show the UID of the current user. If the machine is Idle, AlwaysOn, or Lockout, it will show the UID of the last user. If the machine has not yet had a user, it will return all 0s. 
 * [Source] is the reason for a status message to be sent. Options are;
   * Scheduled: The normal amount of time has elapsed between messages
