@@ -90,7 +90,7 @@ PUT to example.com/api/message/[MachineID]?message=[Message]
 
 # Check
 
-Check is a simple message type, used by Access Control Hardware to check that it still has a connection to the Server periodically. This message type is not sent if other recent calls returned correctly. So, it is really only used if the Status messages are turned off or set to a very low interval. 
+Check is a simple message type, used by Access Control Hardware to check that it still has a connection to the Server periodically. This message type is not sent if other recent calls returned correctly. So, it is really only used if the Status messages are turned off or set to a very low interval. Since the MachineID is included in the GET, the Server is aware of what machines are online currently. 
 
 ## Format: 
 GET from example.com/api/[MachineID]/check
