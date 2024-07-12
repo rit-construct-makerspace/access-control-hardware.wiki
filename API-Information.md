@@ -25,7 +25,7 @@ All devices in the Access Control system can communicate back to the central Acc
   * Startup: The system has just powered on.
   * Temperature: The system has exceeded an internally-defined temperature warning on one of its sensors. This message is only sent once as it exceeds the threshold, however a machine may have multiple thresholds (e.g. a "warning" threshold, and a "shutdown" threshold). The message for this threshold is not sent again unless the system drops below the threshold, or is power-cycled. 
   * Error: Sent after a Message to provide information on the system to help in debugging.
-* [Frequency] is how often a system is supposed to send status messages, in whole-number seconds. When the Server responds to a device with this number, it can modify it from what the device reported to set a new frequency. A frequency of 0 means to stop sending time-based status messages, and a frequency of 1 means to send messages at the internally-programmed rate. Other numbers are the number of seconds between reports. 
+* [Frequency] is how often a system is supposed to send status messages, in whole-number seconds. 
 * [Message] is a String of unknown length, containing a plaintext error message that should be logged to be investigated as a bug. 
 
 # Welcome
@@ -56,7 +56,7 @@ JSON Document
 
 # Status
 
-Status is a standard message sent periodically by the Cores when they are online, to tell the Server of their state. These messages are sent on a set time interval, as well as automatically on important events (machine coming online, session starting/ending, override state change, etc.). The frequency of messages being sent is defined in the device's configuration EEPROM, however the Server can send a new frequency to the system and it will adopt that until power cycled or told otherwise. A frequency of 0 means to stop sending time-based status messages, and a frequency of 1 means to send messages at the internally-programmed rate.
+Status is a standard message sent periodically by the Cores when they are online, to tell the Server of their state. These messages are sent on a set time interval, as well as automatically on important events (machine coming online, session starting/ending, override state change, etc.). The frequency of messages being sent is defined in the device's configuration EEPROM.
 
 ## Format:
 PUT to example.com/api/status/[MachineID]
@@ -116,7 +116,7 @@ JSON Document
 
 Batch is similar to State, but more efficient for devices that need to know the state of multiple machines. This is used by secondary devices providing non-time-sensitive secondary actions that apply to a large group of machines (e.g. turning on the dust collector for a room when any machine in there is on, a status panel showing the state of machines in a Zone, etc.). There is no upper/lower limit on the number of machines that can be requested at once, except for the longest URL length the Core can process (around 1000 characters). 
 
-##Format: 
+## Format: 
 GET from example.com/api/batch?machine1=[MachineID]&machine2=[MachineID]&machine3=[MachineID]...
 
 ## Response:
