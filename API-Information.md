@@ -85,6 +85,20 @@ JSON Document
   * Error: Sent after a Message to provide information on the system to help in debugging.
 * [Frequency] is how often a system is supposed to send status messages, in whole-number seconds. 
 
+# Help
+
+Help is used to let the server know that a user has pressed the help button on their machine. 
+
+## Format
+GET from example.com/api/help/[MachineID]
+
+## Response
+* HTTP 200
+* Else will retry
+
+## Data Types
+* [MachineID] is the unique machine identifier.
+
 # Message
 
 Message is a rarely-used message type, that allows the device to send plaintext reports to the Server. These are mostly used for debugging and to report unexpected errors/states. 
