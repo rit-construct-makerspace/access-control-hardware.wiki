@@ -93,8 +93,36 @@ PUT to example.com/api/message/[MachineID]?message=[Message]
 Check is a simple message type, used by Access Control Hardware to check that it still has a connection to the Server periodically. This message type is not sent if other recent calls returned correctly. So, it is really only used if the Status messages are turned off or set to a very low interval. Since the MachineID is included in the GET, the Server is aware of what machines are online currently. 
 
 ## Format: 
-GET from example.com/api/[MachineID]/check
+GET from example.com/api/check/[MachineID]
 
 ## Response:
 * HTTP 200
 * Else assume fail
+
+# State
+
+State is used to check the last returned state of a machine from a Status update. This is most often used by secondary devices to provide non-time-sensitive secondary actions (e.g. warning "machine is on" lights, automated blast gates that open when a machine is on, etc.).
+
+## Format:
+GET from example.com/api/state/[MachineID]
+
+## Response:
+JSON Document
+* Type: State
+* Machine: [MachineID]
+* State: [State]
+
+# Batch 
+
+Batch is similar to State, but more efficient for devices that need to know the state of multiple machines. This is used by secondary devices providing non-time-sensitive secondary actions that apply to a large group of machines (e.g. turning on the dust collector for a room when any machine in there is on, a status panel showing the state of machines in a Zone, etc.). There is no upper/lower limit on the number of machines that can be requested at once, except for the longest URL length the Core can process (around 1000 characters). 
+
+##Format: 
+GET from example.com/api/batch?machine1=[MachineID]&machine2=[MachineID]&machine3=[MachineID]...
+
+## Response:
+JSON Document
+* Type: Batch
+* MachineID: [State]
+* MachineID: [State]
+* MachineID: [State]
+* ...
