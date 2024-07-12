@@ -45,7 +45,7 @@ JSON Document
 Authorization is the most important message type. This is used by the Core to check if a user is permitted to use their machine. 
 
 ## Format:
-GET from example.com/api/auth?type=[MachineType]&machine=[Machine]&zone=[Zone]&needswelcome=[NeedsWelcome]&id=[UID]
+GET from example.com/api/auth?type=[MachineType]&machine=[MachineID]&zone=[Zone]&needswelcome=[NeedsWelcome]&id=[UID]
 
 ## Response:
 JSON Document
