@@ -101,6 +101,8 @@ GET from example.com/api/check/[MachineID]
 
 # State
 
+_Alternative: This can be set up as Server Side Events?_
+
 State is used to check the last returned state of a machine from a Status update. This is most often used by secondary devices to provide non-time-sensitive secondary actions (e.g. warning "machine is on" lights, automated blast gates that open when a machine is on, etc.).
 
 ## Format:
@@ -113,6 +115,8 @@ JSON Document
 * State: [State]
 
 # Batch 
+
+_Alternative: This can be set up as Server Side Events?_
 
 Batch is similar to State, but more efficient for devices that need to know the state of multiple machines. This is used by secondary devices providing non-time-sensitive secondary actions that apply to a large group of machines (e.g. turning on the dust collector for a room when any machine in there is on, a status panel showing the state of machines in a Zone, etc.). There is no upper/lower limit on the number of machines that can be requested at once, except for the longest URL length the Core can process (around 1000 characters). 
 
