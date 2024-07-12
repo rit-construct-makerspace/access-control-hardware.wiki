@@ -1,7 +1,7 @@
 All devices in the Access Control system can communicate back to the central Access Control Server/Database through JSON-based REST API messages. The following messages are used by the Access Control Hardware. Due to processing limitations, the Access Control Hardware must always initiate communication, it is not possible for the Server to ping devices or ask for data. 
 
 # Data Notes
-* Unless otherwise stated, all data is assumed Strings up to 32 characters long comprised of alphanumeric (0-9, a-z, A-Z) or some special ($ - _ . + ! * ' ( ) ,) characters. When used in a GET query, they are all forced lowercase. When used in a JSON document, they are case sensitive. 
+* Unless otherwise stated, all data is assumed Strings up to 32 characters long comprised of alphanumeric (0-9, a-z, A-Z) or some special ($ - _ . + ! * ' ( ) ,) characters. When used in a GET query, they are all forced lowercase. When used in a JSON document, they are treated as case sensitive, but there are no guarantees they will be fully processed case sensitive.  
 * [MachineID] is the unique machine identifier.
 * [Zone] is the name for the area that the machine is deployed in. 
 * [UID] is a 14 char String (AABBCCDDEEFFGG). It is the MiFare/ISO UID represented in hexadecimal. 
