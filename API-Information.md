@@ -1,7 +1,7 @@
-All devices in the Access Control system can communicate back to the central Access Control Server/Database through JSON-based REST API messages. The following messages are used by the Access Control Hardware. All messages contain the parameters "type" and "machine", used to indicate the type of message and the unique machine ID that it originated from. These are echoed back from the Server when responding. Due to processing limitations, the Access Control Hardware must always initiate communication, it is not possible for the Server to ping devices or ask for data. 
+All devices in the Access Control system can communicate back to the central Access Control Server/Database through JSON-based REST API messages. The following messages are used by the Access Control Hardware. Due to processing limitations, the Access Control Hardware must always initiate communication, it is not possible for the Server to ping devices or ask for data. 
 
 # Data Notes
-* Unless otherwise stated, all data is assumed Strings up to 32 characters long comprised of ASCII characters 0x20 through 0x7E (all "regular" characters).
+* Unless otherwise stated, all data is assumed Strings up to 32 characters long comprised of alphanumeric (0-9,a-z,A-Z) or some special (_+!(),) characters. When used in a GET query, they are all forced lowercase. When used in a JSON document, they are case sensitive. 
 * [MachineID] is the unique machine identifier.
 * [Zone] is the name for the area that the machine is deployed in. 
 * [UID] is a 14 char String (AABBCCDDEEFFGG). It is the MiFare/ISO UID represented in hexadecimal. 
@@ -30,17 +30,14 @@ All devices in the Access Control system can communicate back to the central Acc
 
 # Welcome
 
-The Welcome message is the only message type sent by the Sign-In Reader. It is used to indicate to the Server that user [MiFare UID] has signed in to the area [Zone]. This is used both for analytics, as well as to give the option that a user must sign in to the lab before using a machine. A 0 or 1 is sent back to the Sign In Reader to indicate to it if the ID exists in the database. This is then used to beep a confirmation/denial, letting the user know it is OK to proceed. 
+The Welcome message is the only message type sent by the Sign-In Reader. It is used to indicate to the Server that user [UID] has signed in to the area [Zone]. This is used both for analytics, as well as to give the option that a user must sign in to the lab before using a machine. A 0 or 1 is sent back to the Sign In Reader to indicate to it if the ID exists in the database. This is then used to beep a confirmation/denial, letting the user know it is OK to proceed. 
 
 ## Format:
-* Type: Welcome
-* Machine: [MachineID]
-* Zone: [Zone]
-* UID: [UID]
+GET from example.com/api/welcome/[Zone]?id=[UID]
 
 ## Response:
+JSON Document
 * Type: Welcome
-* Machine: [MachineID]
 * Status: [InSystem]
 
 # Authorization
@@ -48,14 +45,10 @@ The Welcome message is the only message type sent by the Sign-In Reader. It is u
 Authorization is the most important message type. This is used by the Core to check if a user is permitted to use their machine. 
 
 ## Format:
-* Type: Authorization
-* Machine: [MachineID]
-* MachineType: [MachineType]
-* Zone: [Zone]
-* NeedsWelcome: [NeedsWelcome]
-* UID: [UID]
+GET from example.com/api/auth?type=[MachineType]&machine=[Machine]&zone=[Zone]&needswelcome=[NeedsWelcome]&id=[UID]
 
 ## Response:
+JSON Document
 * Type: Authorization
 * Machine: [MachineID]
 * UID: [UID]
@@ -66,6 +59,8 @@ Authorization is the most important message type. This is used by the Core to ch
 Status is a standard message sent periodically by the Cores when they are online, to tell the Server of their state. These messages are sent on a set time interval, as well as automatically on important events (machine coming online, session starting/ending, override state change, etc.). The frequency of messages being sent is defined in the device's configuration EEPROM, however the Server can send a new frequency to the system and it will adopt that until power cycled or told otherwise. A frequency of 0 means to stop sending time-based status messages, and a frequency of 1 means to send messages at the internally-programmed rate.
 
 ## Format:
+PUT to example.com/api/status/[MachineID]
+JSON Document
 * Type: Status
 * Machine: [MachineID]
 * MachineType: [MachineType]
@@ -78,31 +73,27 @@ Status is a standard message sent periodically by the Cores when they are online
 * Frequency: [Frequency]
 
 ## Response:
-* Type: Status
-* Machine: [MachineID]
-* Frequency: [Frequency]
+* HTTP 200
+* Else will retry
 
 # Message
 
 Message is a rarely-used message type, that allows the device to send plaintext reports to the Server. These are mostly used for debugging and to report unexpected errors/states. 
 
 ## Format:
-* Type: Message
-* Machine: [MachineID]
-* Message: [Message]
+PUT to example.com/api/message/[MachineID]?message=[Message]
 
 ## Response: 
-* Type: Message
-* Machine: [MachineID]
+* HTTP 200
+* Else will retry
 
 # Check
 
 Check is a simple message type, used by Access Control Hardware to check that it still has a connection to the Server periodically. This message type is not sent if other recent calls returned correctly. So, it is really only used if the Status messages are turned off or set to a very low interval. 
 
 ## Format: 
-* Type: Check
-* Machine: [MachineID]
+GET from example.com/api/check
 
-## Response: 
-* Type: Check
-* Machine: [MachineID]
+## Response:
+* HTTP 200
+* Else assume fail
