@@ -7,7 +7,7 @@ Unless otherwise stated, all data is assumed Strings up to 32 characters long co
 The Welcome message is the only message type sent by the Sign-In Reader. It is used to indicate to the Server that user [UID] has signed in to the area [Zone]. This is used both for analytics, as well as to give the option that a user must sign in to the lab before using a machine. A 0 or 1 is sent back to the Sign In Reader to indicate to it if the ID exists in the database. This is then used to beep a confirmation/denial, letting the user know it is OK to proceed. 
 
 ## Format
-GET from example.com/api/welcome/[Zone]?id=[UID]
+GET from example.com/api/welcome/[Zone]?id=[UID]&key=[Key]
 
 ## Response
 JSON Document
@@ -17,13 +17,14 @@ JSON Document
 ## Data Types
 * [Zone] is the name for the area that the machine is deployed in. 
 * [InSystem] is a bool, with 1 representing that the UID is in the Database, and a 0 representing not. 
+* [Key] is a unique API access key. Without a valid API key, a 403 is returned.
 
 # Authorization
 
 Authorization is the most important message type. This is used by the Core to check if a user is permitted to use their machine. 
 
 ## Format
-GET from example.com/api/auth?type=[MachineType]&machine=[MachineID]&zone=[Zone]&needswelcome=[NeedsWelcome]&id=[UID]
+GET from example.com/api/auth?type=[MachineType]&machine=[MachineID]&zone=[Zone]&needswelcome=[NeedsWelcome]&id=[UID]&key=[Key]
 
 ## Response
 JSON Document
@@ -39,13 +40,14 @@ JSON Document
 * [NeedsWelcome] is a bool, representing that this machine can only be accessed if the user has signed in first. 1 for yes, 0 for no.
 * [UID] is a 14 char String (AABBCCDDEEFFGG). It is the MiFare/ISO UID represented in hexadecimal. 
 * [Allowed] is a bool, representing if a user is permitted to use that machine. 1 for yes, 0 for no.
+* [Key] is a unique API access key. Without a valid API key, a 403 is returned.
 
 # Status
 
 Status is a standard message sent periodically by the Cores when they are online, to tell the Server of their state. These messages are sent on a set time interval, as well as automatically on important events (machine coming online, session starting/ending, override state change, etc.). The frequency of messages being sent is defined in the device's configuration EEPROM.
 
 ## Format
-PUT to example.com/api/status/[MachineID]
+PUT to example.com/api/status/[MachineID]?key=[Key]
 
 JSON Document
 * Type: Status
@@ -84,13 +86,14 @@ JSON Document
   * Temperature: The system has exceeded an internally-defined temperature warning on one of its sensors. This message is only sent once as it exceeds the threshold, however a machine may have multiple thresholds (e.g. a "warning" threshold, and a "shutdown" threshold). The message for this threshold is not sent again unless the system drops below the threshold, or is power-cycled. 
   * Error: Sent after a Message to provide information on the system to help in debugging.
 * [Frequency] is how often a system is supposed to send status messages, in whole-number seconds. 
+* [Key] is a unique API access key. Without a valid API key, a 403 is returned.
 
 # Help
 
 Help is used to let the server know that a user has pressed the help button on their machine. 
 
 ## Format
-GET from example.com/api/help/[MachineID]
+GET from example.com/api/help/[MachineID]?key=[Key]
 
 ## Response
 * HTTP 200
@@ -98,13 +101,14 @@ GET from example.com/api/help/[MachineID]
 
 ## Data Types
 * [MachineID] is the unique machine identifier.
+* [Key] is a unique API access key. Without a valid API key, a 403 is returned.
 
 # Message
 
 Message is a rarely-used message type, that allows the device to send plaintext reports to the Server. These are mostly used for debugging and to report unexpected errors/states. 
 
 ## Format
-PUT to example.com/api/message/[MachineID]?message=[Message]
+PUT to example.com/api/message/[MachineID]?message=[Message]&key=[Key]
 
 ## Response
 * HTTP 200
@@ -113,13 +117,14 @@ PUT to example.com/api/message/[MachineID]?message=[Message]
 ## Data Types
 * [MachineID] is the unique machine identifier.
 * [Message] is a String of unknown length, containing a plaintext error message that should be logged to be investigated as a bug. 
+* [Key] is a unique API access key. Without a valid API key, a 403 is returned.
 
 # Check
 
 Check is a simple message type, used by Access Control Hardware to check that it still has a connection to the Server periodically. This message type is not sent if other recent calls returned correctly. So, it is really only used if the Status messages are turned off or set to a very low interval. Since the MachineID is included in the GET, the Server is aware of what machines are online currently. 
 
 ## Format
-GET from example.com/api/check/[MachineID]
+GET from example.com/api/check/[MachineID]?key=[Key]
 
 ## Response
 * HTTP 200
@@ -127,13 +132,14 @@ GET from example.com/api/check/[MachineID]
 
 ## Data Types
 * [MachineID] is the unique machine identifier.
+* [Key] is a unique API access key. Without a valid API key, a 403 is returned.
 
 # State
 
 State is used to check the last returned state of a machine from a Status update. This is most often used by secondary devices to provide non-time-sensitive secondary actions (e.g. warning "machine is on" lights, automated blast gates that open when a machine is on, etc.).
 
 ## Format
-GET from example.com/api/state/[MachineID]
+GET from example.com/api/state/[MachineID]?key=[Key]
 
 ## Response
 JSON Document
@@ -148,13 +154,14 @@ JSON Document
   * Active: Machine is in normal mode and a session is active.
   * Lockout: Machine is in a lockout state.
   * AlwaysOn: Machine has been set to be always on.
+* [Key] is a unique API access key. Without a valid API key, a 403 is returned.
 
 # Batch 
 
 Batch is similar to State, but more efficient for devices that need to know the state of multiple machines. This is used by secondary devices providing non-time-sensitive secondary actions that apply to a large group of machines (e.g. turning on the dust collector for a room when any machine in there is on, a status panel showing the state of machines in a Zone, etc.). There is no upper/lower limit on the number of machines that can be requested at once, except for the longest URL length the Core can process (around 1000 characters). 
 
 ## Format
-GET from example.com/api/batch?machine1=[MachineID]&machine2=[MachineID]&machine3=[MachineID]...
+GET from example.com/api/batch?key=[Key]&machine1=[MachineID]&machine2=[MachineID]&machine3=[MachineID]...
 
 ## Response
 JSON Document
@@ -171,3 +178,4 @@ JSON Document
   * Active: Machine is in normal mode and a session is active.
   * Lockout: Machine is in a lockout state.
   * AlwaysOn: Machine has been set to be always on.
+* [Key] is a unique API access key. Without a valid API key, a 403 is returned.
