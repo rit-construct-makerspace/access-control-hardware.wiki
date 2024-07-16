@@ -121,7 +121,7 @@ JSON Document:
 Message is a rarely-used message type, that allows the device to send plaintext reports to the Server. These are mostly used for debugging and to report unexpected errors/states. 
 
 ## Format
-PUT to example.com/api/message/[MachineID]?message=[Message]
+GET from example.com/api/message/[MachineID]?message=[Message]
 
 ## Response
 * HTTP 200
