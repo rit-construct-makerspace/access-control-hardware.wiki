@@ -96,7 +96,7 @@ JSON Document
 
 # Help
 
-Help is used to let the server know that a user has pressed the help button on their machine. 
+Help is used to let the server know that a user has pressed the help button on their machine. This is also sent to end the help request. 
 
 ## Format
 PUT to example.com/api/help
