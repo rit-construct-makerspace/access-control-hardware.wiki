@@ -119,7 +119,10 @@ The Jet 8x14 is a 1HP motor, so it can be interrupted with the AC switch.
 
 ## SawStop Pro 3HP
 
-The SawStop is a tricky one. Since it is a 220V and 3HP machine, the AC switch is not sufficient for turning it on/off directly. However, there is a contactor already built into the machine. By putting the AC switch between L1 and A1 of the contactor, you can both power the access control, as well as interrupt power to the switching system. 
+The Sawstop was the inspiration for developing the Contactor Switch. It is implemented as shown in the wiring diagram below. The Switch receives power any time the system is plugged in, but without a keycard the control electronics do not get power, so the devices acts like it is shut off. Removing the keycard while the saw is on will also make the system act like it was unplugged/plugged in with the blade on, and will enter an error state on next power-up. 
+
+![image](https://github.com/user-attachments/assets/13039857-7e39-4d9e-adc6-4adb568b7a55)
+
 
 </details>
 
@@ -146,7 +149,11 @@ the DB126 has a motor too large for an AC switch. There are no interlocks or sec
 
 ## Laguna 186BX Bandsaw
 
-All of our Laguna bandsaws have motors too large to AC switch. Luckily, they all also have a limit switch connected to the brake pedal, that turns off the motor when it is pressed. This measures as a very low voltage, low current connection, that is easily interrupted with the signal relay.
+The 186BX and many other Laguna tools have a low-current limit switch in series with the contactor's coil power. This is used to cut motor power when the brake pedal is pressed. See the wiring diagram below for how we integrated the Contactor Switch.
+
+On our 186BX bandsaws, we also removed the 220v accessory outlet from the system. We would never use this outlet in our application, and removing it allowed for an easy way to route wires out of the pillar for interfacing with the switch. 
+
+![image](https://github.com/user-attachments/assets/a05c4ab5-3067-4b9b-ba9a-855a8b3c2337)
 
 </details>
 
