@@ -20,6 +20,8 @@ Full Bench Max Current Draw:
 
 All Bernina textiles equipment worked well with a simple power interruption. The machines are able to gracefully recover from being powered down and up by a mains disconnect, and it was the least invasive way to interact with the machine. 
 
+This switch setup is used on Bernina models 475, 590, E16, Q20, and L460.
+
 </details>
 
 <details>
