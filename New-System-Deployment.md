@@ -1,5 +1,7 @@
 # Defining a Zone
 
+OUTDATED, TODO Re-write.
+
 The Access Control hardware forms a mesh network, but there are practical limitations on how large a mesh can be;
 * Devices cannot connect to more than 4 branches
 * The more downstream devices there are, the longer a device spends relaying messages (therefore having less time for internal tasks)
