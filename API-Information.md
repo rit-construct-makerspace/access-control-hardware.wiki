@@ -63,6 +63,7 @@ JSON Document
 * State: [State]
 * UID: [StateUID]
 * Time: [SessionTime]
+* Help: [HelpState]
 * Source: [Source]
 * Frequency: [Frequency]
 * Key: [Key]
@@ -91,6 +92,7 @@ JSON Document
   * Startup: The system has just powered on.
   * Temperature: The system has exceeded an internally-defined temperature warning on one of its sensors. This message is only sent once as it exceeds the threshold, however a machine may have multiple thresholds (e.g. a "warning" threshold, and a "shutdown" threshold). The message for this threshold is not sent again unless the system drops below the threshold, or is power-cycled. 
   * Error: Sent after a Message to provide information on the system to help in debugging.
+* [Help] is a 0 or 1, representing if the machine is currently asking for help. This is used to catch desyncs between the device and the website when a /help message maybe gets lost. 
 * [Frequency] is how often a system is supposed to send status messages, in whole-number seconds. 
 * [Key] is a unique API access key. Without a valid API key, a 403 is returned.
 
