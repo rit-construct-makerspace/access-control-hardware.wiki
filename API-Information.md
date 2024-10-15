@@ -59,6 +59,9 @@ JSON Document
 * Machine: [MachineID]
 * MachineType: [MachineType]
 * Zone: [Zone]
+* FEVer: [FrontEnd]
+* BEVer: [BackEnd]
+* HWVer: [Hardware]
 * Temp: [Temperature]
 * State: [State]
 * UID: [StateUID]
@@ -76,6 +79,9 @@ JSON Document
 * [MachineID] is the unique machine identifier.
 * [MachineType] is a String representing the machine's type (non-exclusive), used for determining permission to use. 
 * [Zone] is the name for the area that the machine is deployed in. 
+* [FrontEnd] is the firmware version of the frontend. It is only updated on startup, but reported in every message.
+* [BackEnd] is the firmware version of the backend. It is only checked on startup, but reported in every message.
+* [Hardware] is the revision of the hardware. Since this is stored as a value on the ESP32's EEPROM, it is not always 100% reliable. 
 * [Temperature]  is the highest temperature from any sensors in an Access Control system. It is a String with 2 decimals of precision (XX.XX) and no trailing or leading zeros. Numbers below 0 are sent as just 0. 
 * [State] is the current state of a machine. Options are;
   * Idle: Machine is in normal mode and no session is active.
