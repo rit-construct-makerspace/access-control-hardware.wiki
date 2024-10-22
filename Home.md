@@ -14,8 +14,6 @@ Access Control System Overview: General Information on the Hardware and its capa
 
 Electronics Design Notes: Notes on the design theory and choices made when developing this system
 
-End-User Manual: A simple guide on using the system
-
 Machine Integration: Notes on how we've integrated the switches with different machines at RIT
 
 Manufacturing Notes: Information on ordering and assembling new access control hardware
