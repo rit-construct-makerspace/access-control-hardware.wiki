@@ -22,8 +22,13 @@ There are two editions of the Core - a Lite Edition and the Full Edition. The Li
 * Integrated debugging serial interface for the frontend, to help diagnose technical issues more effectively. 
 * USB Hub, to allow the preceding two features to be accessed through the same USB port on the back of the Core easily from a computer.
 
-## Hardware Changelog
+## Mechanical Changelog
+### Oct 22 2024 for V2.3.2
+* Added larger mounting holes to the base of the Core case design.
+* Added 2 mounting plates for the Core, one that is flat and one that holds it up at a 10 degree angle. 
+* Added optional break-away cover for ethernet jack, so that same case design can be used for Lite Edition and Full Edition.
 
+## Hardware Changelog
 ### V2.3.2 - August 2024
 * V2.3.2 is the first stable, public, widely-deployed version of the hardware. 
 
@@ -49,11 +54,71 @@ There are two editions of the Core - a Lite Edition and the Full Edition. The Li
  * Bug Fixes:
   * System will now time out when attempting to read a card for too long, instead of waiting forever.
 
+## TODO List
+* Investigate more reliable mounting solution - peg and teardrop mounting currently not conducive to 3D printing
+* Integrate NFC reader directly into PCB to eliminate assembly step, reduce cost. 
+* Finish integrating sign in reader - mechanical design and software both missing
+* Implement functionality on all DIP switches
+* Test, write code for ethernet, auto-switching, etc.
+* New software feature - key switch only works when device is unlocked. Means only approved users can key bypass machine.
+* Related to above - keep offline list of users approved to use the equipment, reduces response time and allows systems to work without internet.
+
 # AC Power Switch
+
+The AC power switch is the most common switch type, being used to interrupt an AC power connection to a device. It has a single NEMA 5-15R (standard North American outlet) grounded receptacle for plugging the device into, and an IEC-320-C14 (standard computer power cable) receptacle as the power inlet. There are 2 fuses on the board, one protecting the power output, and one protecting the internal circuitry. 
+
+The switch is rated for continuous 15A connection, and is able to make/break connections in excess of 30A. The switch is rated to output a consistent 500mA at 5v, with a current-limiting output capable of surviving a perpetual short.
+
+## Mechanical Changelog
+* 10-22-24 for V2.1.1
+* Adapted case for new receptacle.
+* Made case slightly larger to accommodate improperly-cut leads on THT parts.
+* Made lip of parts slightly larger to make any slightly warped parts still viable.
+* Reduced openings around ports and LEDs to reduce dust ingress.
+
+## Hardware Changelog
+### V2.1.1 - October 2024
+* V2.1.1 is the first stable, public, widely-deployed version of the switch.
+* Changed hard-to-source TE Connectivity 5-15R for a Qualtek one.
+* Corrected part numbers for fuse holders to variant that is soldered, not the bundled one with a cap (allowing end-user to choose fuse type).
+* Increased trace sizes for AC power passthrough.
+
+## TODO List
+* Nothing TODO.
 
 # Contactor Switch
 
+The Contactor switch is for integration into high-current, high-voltage equipment. It is capable of running on up to a 250V AC input, and is intended to be used in conjunction with a contactor already integrated into the machine, and/or put in series with a high-voltage, low-current control loop at currents less than 2A. Optional EMI filtering and earthing protection available through a screw lug.
+
+A regulated 5v at 500mA is provided to the Core, with a perpetual short-to-ground protection. 
+
+## Mechanical Changelog
+### 10-22-24 for V2.0.2
+* Adjust case dimensions to accommodate new fuses
+
+## Hardware Changelog
+### V2.0.2 - August 2024
+* V2.0.2 is the first stable, public, widely-deployed version of the switch.
+* Added silkscreen notes on polarity, maximum ratings
+* Added 5x20mm fuse holder to both the regulator and the passthrough, to protect the system in dead shorts.
+
+## TODO List
+* No TODOs. 
+
 # USB Hub Switch
+
+The USB Hub Switch is intended for restricting access to hardware by making their control computer inaccessible. It is built around a 4 port USB 2.0 hub (Single Transaction Layer), with the power to the 4 downstream ports being controlled. This means that any bus powered devices (keyboard, mouse, etc.) can be disabled. Power for the ACS Core is drawn off of the upward facing USB port.
+
+## Hardware Changelog
+### 10-22-24 for V2.0.2
+* New case design from scratch - easier to assemble, fully encapsulates wires for tamper resistance, counterbores bolts and nuts, mounting spot for Dual-Lock.
+
+## Hardware Changelog
+### V2.0.2 - May 2024
+* V2.0.2 i the first stable, public, widely-deployed version of the switch.
+
+##TODO List
+* Nothing TODO
 
 # Signal Relay Switch
 
