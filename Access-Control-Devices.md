@@ -70,7 +70,7 @@ The AC power switch is the most common switch type, being used to interrupt an A
 The switch is rated for continuous 15A connection, and is able to make/break connections in excess of 30A. The switch is rated to output a consistent 500mA at 5v, with a current-limiting output capable of surviving a perpetual short.
 
 ## Mechanical Changelog
-* 10-22-24 for V2.1.1
+### 10-22-24 for V2.1.1
 * Adapted case for new receptacle.
 * Made case slightly larger to accommodate improperly-cut leads on THT parts.
 * Made lip of parts slightly larger to make any slightly warped parts still viable.
@@ -109,17 +109,24 @@ A regulated 5v at 500mA is provided to the Core, with a perpetual short-to-groun
 
 The USB Hub Switch is intended for restricting access to hardware by making their control computer inaccessible. It is built around a 4 port USB 2.0 hub (Single Transaction Layer), with the power to the 4 downstream ports being controlled. This means that any bus powered devices (keyboard, mouse, etc.) can be disabled. Power for the ACS Core is drawn off of the upward facing USB port.
 
-## Hardware Changelog
+## Mechanical Changelog
 ### 10-22-24 for V2.0.2
 * New case design from scratch - easier to assemble, fully encapsulates wires for tamper resistance, counterbores bolts and nuts, mounting spot for Dual-Lock.
 
 ## Hardware Changelog
 ### V2.0.2 - May 2024
 * V2.0.2 i the first stable, public, widely-deployed version of the switch.
+* Swapped USB-C port for an easier-to-assemble, more rugged USB-B port.
 
 ##TODO List
 * Nothing TODO
 
 # Signal Relay Switch
+
+The Signal Relay Switch is for integrated with low-voltage, low-current systems. It is unique from the other switches in that it is the only one to offer both Normally Open and Normally Closed functionality, depending on wiring. It also has 2 simultaneously-switched channels, allowing for control of multiple sub-systems of the equipment. Each channel is rated for 1A at 30VDC or 0.5A at 120VAC, with a maximum switching voltage of 220VDC or 250VAC, and a max current of 7.5A for resistive loads. 
+
+Power through the Signal Relay Switch is provided with an accessory USB-B port. The USB port is fused, along with independent fuses for each of the common lines of the relay.
+
+--resume--
 
 # KMX Switch
