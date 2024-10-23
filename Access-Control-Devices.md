@@ -4,7 +4,7 @@
 3. [Contactor Switch](https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#contactor-switch)
 4. [USB Hub Switch](https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#usb-hub-switch)
 5. [Signal Relay Switch](https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#signal-relay-switch)
-6. [KMX Switch](hhttps://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#kmx-switch)
+6. [KMX Switch](https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#kmx-switch)
 
 # Core
 
