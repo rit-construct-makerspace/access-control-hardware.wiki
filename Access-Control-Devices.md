@@ -62,6 +62,8 @@ There are two editions of the Core - a Lite Edition and the Full Edition. The Li
 * Test, write code for ethernet, auto-switching, etc.
 * New software feature - key switch only works when device is unlocked. Means only approved users can key bypass machine.
 * Related to above - keep offline list of users approved to use the equipment, reduces response time and allows systems to work without internet.
+* Need to implement code for detecting switch type connected.
+* Implement code to determine if the right number of devices are connected (via OneWire ID count).
 
 # AC Power Switch
 
