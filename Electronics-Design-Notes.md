@@ -42,3 +42,11 @@ ACS deployments are intended to harvest their needed power from one of the Switc
 * Must be designed to consume no more than 300mA from the ACS system.
 * Must operate up to 1V below nominal, and up to 500mV above nominal input voltage.
 * Must integrate active current limiting, with the same short-to-ground and recovery criteria of a power provider. The current limit for consumers must be set at no more than 400mA. 
+
+# Specific Component Details
+
+## Core
+
+The Core is built around an ESP32 S2. The S2 was originally chosen for its ability to act as a USB host, when the plan was to integrate a magstripe reader. The component was kept since it is a good overall network-capable MCU, widely available in a small-form-factor module for a reasonable cost. It also reduces BOM cost by having so many components integrated (RAM, flash, oscillator, etc.). Lastly, ACS was designed to be open-source and modification-friendly. The ESP32 is the most widely-used wireless MCU by hobbyists and in makerspaces where you'd expect this system to be deployed. Perhaps a multi-core ESP32 would have been a better idea, to eliminate the current 2-MCU design in use. Furthermore, Bluetooth may have been useful as a secondary peer-to-peer network option, which the S2 does not support. 
+
+To ensure a good user experience, any interactions with the local user are managed by a secondary MCU, in the most recent version (V2.3.2 as of writing) this was an AtTiny 1616. This is responsible for detecting cards, controlling the switch, driving the status LED, reading the keyswitch/button, etc., and communicating back to the ESP32 via UART. This allows the ESP32 to be as inefficient and blocking as it wants/needs (leading to much simpler code to write, debug, share, etc.), without having a negative impact on the user experience. 
