@@ -8,16 +8,16 @@ Configuring the ACS is easy and requires no programming knowledge, and can be ac
 
 # Table of Contents (Alphabetical Order)
 
-Access Control Devices: Specific pages for each sub-device of the system
+Access Control Devices: Specific information on each sub-device of the system.
 
-Access Control System Overview: General Information on the Hardware and its capabilities / use-case
+API Information: Standard REST commands, formats, and expected responses for communicating with ACS.
 
-Electronics Design Notes: Notes on the design theory and choices made when developing this system
+Electronics Design Notes: Notes on the design theory and choices made when developing this system, as well as useful component-level specifications.
 
-Machine Integration: Notes on how we've integrated the switches with different machines at RIT
+Machine Integration: Examples of how we've integrated the switches with different machines at RIT
 
-Manufacturing Notes: Information on ordering and assembling new access control hardware
+Manufacturing Notes: Information on ordering, assembling, and programming new access control hardware.
 
-New System Deployment: Guide on deploying new hardware including initial configuration and general machine integration.
+New System Deployment: Guide on deploying new hardware including initial configuration.
 
 Software Notes: Information about the embedded software that runs the system.
