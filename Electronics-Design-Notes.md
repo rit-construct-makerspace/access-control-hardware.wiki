@@ -59,4 +59,18 @@ To ensure a good user experience, any interactions with the local user are manag
 
 There are 2 electromechanical components of the Core that are not directly mounted to the PCB; the button and the key switch. 
 
-The keys witch is a 
+The keys witch is a KO132C1501 by E-Switch. It can be purchased from most major electronics suppliers. Ideally we'd instead use a 1 common, 3 output switch to indicate the 3 positions. But most 3 position key switches are actually 2 complete circuits, then one open position. This made the wiring a bit more complex, but it still works fine. The switch needs to have 4 leads at least 75mm long soldered on. 
+
+The pushbutton is a ChromaTek 19mm Silver Momentary button with an integrated WS2812 LED. There are not many affordable solutions for RGB pushbuttons, and basically none that have a controller integrated like this. These switches can be purchased from Amazon, or comparable ones from Adafruit. They come with a pre-made wiring harness that can be used directly.
+
+The wires for these parts are put into angled screw terminals on the board, that allow for tighter integration. Due to space constraints, the wiring could not be silkscreened onto the board, so a reference has to be used during assembly. To install these components correctly, it is recommended to crimp a ferrule before installing the wires into the terminal. 
+
+The 2 circuits on the key switch and the normally open circuit of the button are debounced using an RC circuit and a Schmitt Trigger, giving a 20mS delay on presses being registered. While this effectively eliminates bounces, it can create "anti-bounce", where rapid successive switches are not registered. See Texas Instruments Reference Document SCEA094 for more information. 
+
+## Card Reader
+
+One of the key reasons for starting from scratch on V2.X.X on ACS was RIT's transition from mag swipe to NFC ID Cards for all students, faculty, and staff. Previous iterations of ACS relied heavily on the mag swipe. 
+
+To reduce development times and costs, an off-the-shelf NFC reader module was used, the PN532 module developed by Elechouse. This is the most widely used NFC reader for hobbyist projects and is well supported, but the chip is EOL so parts are getting more expensive. Nonetheless, the module supports all features needed by the system. A future iteration (this was written with the release of V2.3.2) may include a directly-integrated NFC reader IC. This'd make the design more reliable, easier to produce, and more resilient to supply chain issues. 
+
+Paired with the card reader are the card detection switches. To ensure the user is the one actually using the device, it was decided that the card must remain inserted into the machine. This is determined by 2 limit switches mounted directly to the PCB, and debounced the same way as the key switch and button.
