@@ -4,6 +4,20 @@
 
 The system was originally designed and intended to be made of one Core and one Switch, but there are situations where more than one Switch or some other accessory may be needed. In these scenarios, only one Core can be used at once. These are multiple signals in an ACS deployment that are intended to come from or go to a single source, adding multiple cores would be too complex. Furthermore, ACS deployments make no checks that the proper number of power providers are there for all power consumers to operate properly. Devices are designed to fail gracefully in such situations, but it is on the person deploying the system to ensure there is enough power available for all consumers. 
 
+## Design Practices
+
+The system was designed with the end user being hobbyists, hackers, makerspace staff, etc., and that the design would likely be assembled in small quantities, potentially by hand or using consumer-grade assembly machines. Alternatively, it is possible some would want to have these assembled by a professional service like JLCPCB.
+
+To satisfy both requirements, general restrictions where put on components.
+* All components need to be assemble-able by JLCPCB, preferably as a part they normally stock. So-called "Basic Parts" should be used as much as possible, to reduce assembly costs.
+* All passive components should be at least 0603-sized or larger, to make hand-assembly possible.
+* All ICs, where possible, should have leads with as large of a spacing as possible. For modules, they must have large castellated holes at a wide pitch. Both of these are to make hand-assembly simpler. 
+* Through-hole parts should be avoided where possible, but if a design already has some through-hole parts, we should try to make it all through-hole to make assembly faster.
+
+Some other general notes on component selections;
+* Electromechanical and connectors must be THT mounted for strength. Any outward-facing connectors or electromechanical parts need additional mechanical solder points for increased strength. 
+* Where possible, use parts that have multiple alternative generic components that can be implemented. This mostly applies to basic ICs and passives. 
+
 ## Unique Identification
 
 There are 2 ways to identify the components that make up an ACS deployment;
@@ -67,10 +81,20 @@ The wires for these parts are put into angled screw terminals on the board, that
 
 The 2 circuits on the key switch and the normally open circuit of the button are debounced using an RC circuit and a Schmitt Trigger, giving a 20mS delay on presses being registered. While this effectively eliminates bounces, it can create "anti-bounce", where rapid successive switches are not registered. See Texas Instruments Reference Document SCEA094 for more information. 
 
-## Card Reader
+### Card Reader
 
 One of the key reasons for starting from scratch on V2.X.X on ACS was RIT's transition from mag swipe to NFC ID Cards for all students, faculty, and staff. Previous iterations of ACS relied heavily on the mag swipe. 
 
 To reduce development times and costs, an off-the-shelf NFC reader module was used, the PN532 module developed by Elechouse. This is the most widely used NFC reader for hobbyist projects and is well supported, but the chip is EOL so parts are getting more expensive. Nonetheless, the module supports all features needed by the system. A future iteration (this was written with the release of V2.3.2) may include a directly-integrated NFC reader IC. This'd make the design more reliable, easier to produce, and more resilient to supply chain issues. 
 
 Paired with the card reader are the card detection switches. To ensure the user is the one actually using the device, it was decided that the card must remain inserted into the machine. This is determined by 2 limit switches mounted directly to the PCB, and debounced the same way as the key switch and button.
+
+### USB 
+
+The Core has a single Type B USB connection, that can be used for programming, debugging, configuration, and powering the Core (but not attached devices). The USB port primarily connects to a CH340C USB-UART programmer, wired to act as a programmer for the ESP32. 
+
+USB is where most of the differences between the Lite and Full editions of the Core come from. In the Full edition, the USB port connects to an SL2.1 USB hub internally, allowing 2 more USB devices to be wired up internally. The first of these is a UPDI programmer allowing the frontend MCU to be programmed without opening the Core, and the second is a debugging UART CH340 connected to the default UART pins of the AtTiny. In the Lite Edition all of these components are unpopulated, and instead 2 0R 0603 resistors bridge the USB port to the ESP32's CH340C. 
+
+### Ethernet
+
+The second major difference between Lite and Full edition is the ability to connect via Ethernet. 
