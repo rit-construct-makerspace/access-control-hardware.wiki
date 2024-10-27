@@ -1,5 +1,9 @@
 # System-Wide Standards
 
+## System Assumptions
+
+The system was originally designed and intended to be made of one Core and one Switch, but there are situations where more than one Switch or some other accessory may be needed. In these scenarios, only one Core can be used at once. These are multiple signals in an ACS deployment that are intended to come from or go to a single source, adding multiple cores would be too complex. Furthermore, ACS deployments make no checks that the proper number of power providers are there for all power consumers to operate properly. Devices are designed to fail gracefully in such situations, but it is on the person deploying the system to ensure there is enough power available for all consumers. 
+
 ## Unique Identification
 
 There are 2 ways to identify the components that make up an ACS deployment;
@@ -12,10 +16,10 @@ Both of these can optionally be monitored to ensure the intended deployment of a
 
 ## Connection Standard
 
-All switches, and any other devices that connect to ACS, must comply to a standard. Components that connect in ACS must do so only through a single standard DE9 connector. All devices are intended to use a female DE9 connector, so male-to-male cables are used to connect them. The pins in these connections are straight through. All pins must have up to 2kV ESD HBM protections guaranteed by all devices. 
+All switches, and any other devices that connect to ACS, must comply to a connector standard. Components that connect in ACS must do so only through a single standard DE9 connector. No device, except for special signal splitters or "inline" devices, are allowed to have more than one DE9 connector. All devices are intended to use a female DE9 connector, so male-to-male cables are used to connect them. The pins in these connections are straight through (e.g. Core pin 1 to Switch pin 1). All pins must have up to 2kV ESD HBM protections guaranteed by all devices. 
 
 The pinout is as follows;
-1. NOHP: Signal indicating the Switch should be opened. Specified as a 5v logic level, but high is actually referenced to the Core's input power the power pin (pin 4). Source needs to drive and sink at least 20mA on this line. Switches and other devices are permitted to use up to 15mA of this drive strength. Signal is normally open, meaning it is drive high when the equipment should be on. All components must be designed to return to an open state when this pin is floating.
+1. NOHP: Signal indicating the Switch should be opened. Specified as a 5v logic level, but high is actually referenced to the Core's input power at the power pin (pin 4). Source needs to drive and sink at least 20mA on this line. Switches and other devices are permitted to use up to 10mA of this drive strength. Signal is normally open, meaning it is drive high when the equipment should be on. All components must be designed to return to an open state when this pin is floating.
 2. TEMP: OneWire bus, intended primarily for temperature sensors. Pulled up to 3.3v at the Core. 
 3. Ground: All components of ACS must have a shared ground reference, unless otherwise not permitted for compliance with another standard.
 4. Power: 5v power for system. See the "Power Standards" section below for more information. 
@@ -27,10 +31,10 @@ The pinout is as follows;
 
 ## Power Standards
 
-ACS deployments are intended to harvest their needed power from one of the Switch devices, which will then share it with the Core and any other power-consuming devices. System power is a nominal 5v rail. The following specifications dictate the design of power consumers and providers. 
+ACS deployments are intended to harvest their needed power from one of the Switch devices, which will then share it with the Core and any other power-consuming devices. System power is a nominal 5v rail. Any device with access to a non-limited (i.e. not a battery, generator, etc.) external power source must make power available as a power-providing device. The following specifications dictate the design of power consumers and providers. 
 
 ### Power Providers
-* Must be able to supply at least 400mA continuously at the DE9, without voltage going more than 500mV below or 200mV above nominal. This stability must be ensured at all loads from 0mA to maximum. 
+* Must be able to supply at least 400mA continuously at the DE9, without voltage going more than 500mV below or 200mV above nominal. This stability must be ensured at all loads from 0mA to maximum output. 
 * Must implement reverse-polarity-protection on the power output, such as a diode, allowing other power-sourcing devices to be connected without interference.
 * Must provide active current limiting on this pin, to respond to short circuits elsewhere in the system without the provider itself losing power. This current limit can be set anywhere between 450 and 1500mA nominal. This active current limiting must be able to withstand perpetual short-to-ground scenarios, and return to normal operation within 5 seconds of the short being removed. 
 
