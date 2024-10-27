@@ -6,7 +6,7 @@ ACS verifies user status through a standard REST API, that can be pointed at eit
 
 Configuring the ACS is easy and requires no programming knowledge, and can be accomplished using any computer with a USB port. For very common settings, there are integrated DIP switches allowing in-the-field modification.  
 
-## Table of Contents (Alphabetical Order)
+# Table of Contents (Alphabetical Order)
 
 Access Control Devices: Specific pages for each sub-device of the system
 
