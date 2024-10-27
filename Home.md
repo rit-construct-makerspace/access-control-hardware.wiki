@@ -1,10 +1,10 @@
-Welcome to the Access Control Hardware Wiki!
+# System Overview
 
-This wiki documents the hardware and firmware that allows the RIT SHED Makerspace's access control system to interface with equipment. 
+The Access Control System (ACS), developed by the RIT SHED Makerspace, is a simple, versatile, modular, open-source solution to ensure safe access to equipment. The system integrates directly with any powered piece of equipment through one of multiple switching options, which is then linked to a card reader at the machine. Users simply need to insert their ID into the card reader, and if they are approved to use that piece of equipment, the reader will activate the aforementioned switch for as long as the user's ID card is present. Removing the ID card automatically ends the session, and returns the equipment to its locked-out state.
 
-For information on the software that handles training and user management, see [this repository](https://github.com/rit-construct-makerspace/makerspace). 
+ACS verifies user status through a standard REST API, that can be pointed at either a local or online database. Connection can be established using either 10/100 ethernet, or 2.4GHz WiFi compatible with open and password-access networks. In addition to verifying access, ACS collects and reports usage data to this database. 
 
-There's a lot of equipment in a makerspace that can be dangerous to operate without proper training. To make sure only trained personnel are accessing equipment at the RIT SHED Makerspace, an access control system was developed. This system works off of student/faculty/staff NFC ID cards, and checks a central database (automatically updated by training programs) to ensure users are trained to use the machine they are trying to access. A number of different switching mechanisms are developed, to allow maximum flexibility in integration with a wide array of machines.
+Configuring the ACS is easy and requires no programming knowledge, and can be accomplished using any computer with a USB port. For very common settings, there are integrated DIP switches allowing in-the-field modification.  
 
 ## Table of Contents (Alphabetical Order)
 
