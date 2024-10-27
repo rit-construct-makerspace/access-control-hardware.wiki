@@ -27,4 +27,14 @@ The pinout is as follows;
 
 ## Power Standards
 
-Any power-providing device in ACS must be able to source at least 400mA on this pin. All power-consuming devices should be built assuming 200mA max available. Any power-providing device must have reverse-polarity protection on this pin, such as a diode, allowing multiple power-providing devices in the same ACS deployment. All power-providing devices must have active current-limiting and perpetual short-to-ground protection on this pin. The active current limiting can be programmed to engage anywhere between 450 and 1500mA. All power-consuming devices must have active currnet-limiting and perpetual short-to-ground protection on this pin. The current limiting can be programmed as no more than 500mA. 
+ACS deployments are intended to harvest their needed power from one of the Switch devices, which will then share it with the Core and any other power-consuming devices. System power is a nominal 5v rail. The following specifications dictate the design of power consumers and providers. 
+
+### Power Providers
+* Must be able to supply at least 400mA continuously at the DE9, without voltage going more than 500mV below or 200mV above nominal. This stability must be ensured at all loads from 0mA to maximum. 
+* Must implement reverse-polarity-protection on the power output, such as a diode, allowing other power-sourcing devices to be connected without interference.
+* Must provide active current limiting on this pin, to respond to short circuits elsewhere in the system without the provider itself losing power. This current limit can be set anywhere between 450 and 1500mA nominal. This active current limiting must be able to withstand perpetual short-to-ground scenarios, and return to normal operation within 5 seconds of the short being removed. 
+
+### Power Consumers
+* Must be designed to consume no more than 300mA from the ACS system.
+* Must operate up to 1V below nominal, and up to 500mV above nominal input voltage.
+* Must integrate active current limiting, with the same short-to-ground and recovery criteria of a power provider. The current limit for consumers must be set at no more than 400mA. 
