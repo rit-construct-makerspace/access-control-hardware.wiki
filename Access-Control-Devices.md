@@ -129,6 +129,28 @@ The Signal Relay Switch is for integrated with low-voltage, low-current systems.
 
 Power through the Signal Relay Switch is provided with an accessory USB-B port. The USB port is fused, along with independent fuses for each of the common lines of the relay.
 
---resume--
+## Mechanical Changelog
+(Nothing here yet)
+
+## Hardware Changelog
+### V2.0.2 - May 2024
+* Added indicator LEDs
+* Added USB port, fuse
+* Relocated screw terminals for more convenient wiring. 
+
+## TODO List
+* Complete mechanical design
 
 # KMX Switch
+
+The KMX Switch is a special variant of the Signal Relay Switch, specifically designed for integration with ProtoTrak KMX-based mills. The KMX controller, when sold in the US, has a bypass plug installed in a DE9 port on the back, labeled "Euro EStop". Inside of this bypass, there are a series of bridged wires. By unbridging certain pins, the system can be put into an emergency stop condition. In such a state, the spindle controls and X/Y handwheels would not work, effectively locking out the machine.
+
+This solution is preferable to using an AC power switch on the controller, as suddenly shutting power to the controller is not recommended. Additionally, doing so would wipe local configurations, tool tables, the in-progress program, etc.
+
+## Mechanical Changelog
+### May 22 2024 for V2.0.1
+* Initial release.
+
+## Hardware Changelog
+### V2.0.1
+* Initial release.
