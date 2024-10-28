@@ -113,6 +113,11 @@ The power outlet was the harder of the two. To maintain interoperability with an
 
 ### Fusing
 
+The AC Power Switch design always had fuses in it, but finding a good fuse was hard. Most fuse holders rated to 110VAC are only rated to 7A or so. The other option is soldered fuses, but these'd be much harder to replace, especially considering how large the power traces would be. 
+
+LittelFuse has a solution to this, a high-current, board-edge-mounted fuse holder. This holder also provides the benefit of working with both metric 5 x 20 and imperial 1/4 x 1-1/4 fuses, by choosing a certain cap. Both solutions use the same soldered part (03450101HX010). LittelFuse offers the cap and body as a combo to save a bit of money (e.g. 03450121H). 
+
+Two fuses are used; one on the regulator, and one on the power output. This allows for the ACS to still be powered if the downstream device burns its fuse out.
 
 ### Switching
 
@@ -120,3 +125,4 @@ One of the hardest parts of the AC Power Switch was the actual switching. There 
 
 We eventually settled on the HF165FD-G/24-HY1STF by HF (Xiamen Hongfa Electroacoustic). This relay is rated to 40A at 277VAC, but more importantly it is UL rated to 1HP at 120VAC, and TV-8 at 125VAC. This makes it sufficient for most 120V machine tools. In our own testing, the relay withstood repeated connections and disconnections of a 2HP motor, with peaks over 30A. 
 
+### Regulation
