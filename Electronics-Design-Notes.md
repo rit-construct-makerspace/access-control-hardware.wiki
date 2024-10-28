@@ -112,3 +112,11 @@ For the power inlet, there are many options. An IEC C14 connector was chosen bas
 The power outlet was the harder of the two. To maintain interoperability with any normal wall-powered device, we wanted to design around a NEMA 5-15R. This receptacle is very hard to find in board-mount varieties. Most are rated for very low current, or are meant for connecting to wires. Most large-scale applications would mount the contacts and mold the 5-15R design into the product directly, but this is not feasible for a DIY, low-volume application like this. The first candidate explored for this application was the TE Connectivity 3-213598-2. This is the perfect part for the application, but is hard to source. Furthermore, there are lead-based variants of this PN, meaning many companies will not carry it or import it (even if the lead-free variant is specified). A second option, the 739W-X2/32 by Qualtek is used now instead. This is connector is cheaper, easier to source, and produced in higher quantities than the TE one. Its main drawback is that it appears to be intended for panel mounting, with the PCB hanging off of it, rather than the connector being located by the PCB. This may introduce complexities in designing the enclosure, but it should still be a realistic option. At the time of writing, only boards with the TE part have been deployed, and Qualtek ones are on order now. 
 
 ### Fusing
+
+
+### Switching
+
+One of the hardest parts of the AC Power Switch was the actual switching. There are plenty of relays that can switch 15A at 120VAC, but these are for resistive loads. A lot of the shop equipment we'd use the AC Power Switch on is actually a large inductive motor, so a more specialized switch is needed. Most of the switches rated for switching inductive loads like this have odd pinouts, usually having the LV and HV sides cross over. The AC traces on this board had to be on both the top and bottom, so this was not feasible. 
+
+We eventually settled on the HF165FD-G/24-HY1STF by HF (Xiamen Hongfa Electroacoustic). This relay is rated to 40A at 277VAC, but more importantly it is UL rated to 1HP at 120VAC, and TV-8 at 125VAC. This makes it sufficient for most 120V machine tools. In our own testing, the relay withstood repeated connections and disconnections of a 2HP motor, with peaks over 30A. 
+
