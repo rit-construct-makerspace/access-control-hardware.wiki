@@ -97,4 +97,18 @@ USB is where most of the differences between the Lite and Full editions of the C
 
 ### Ethernet
 
-The second major difference between Lite and Full edition is the ability to connect via Ethernet. 
+The second major difference between Lite and Full edition is the ability to connect via Ethernet. The ESP32 S2 doesn't have an Ethernet PHY like the original ESP32 did, so a full MAC+PHY was needed. The WizNet W5500 is the classic MAC+PHY used by hobbyists, and is widely documented and supported by open-source code. The W5500 was implemented following the Arduino Ethernet Shield Schematic. It was difficult to implement the PHY side of the IC using only 0603 components, but it was doable. The inclusion of Ethernet also required moving to a 4 layer board for proper impedance matching, slightly increasing cost.
+
+## AC Power Switch
+
+The AC Power Switch was one of the hardest to design, and is the Switch that went through the most iterations. The switch functioned from revision 1, but subsequent revisions worked on reducing the size and assembly complexity. For instance, the first 2 revisions used an input and output receptacle that both were independent of the PCB, requiring time-consuming soldering, crimping, and wire management. In addition, the Switch was physically much larger. 
+
+### Board-Mounted Connectors
+
+Board-mounted connectors was the biggest innovation in the AC Power Switch. This enabled a much smaller, cheaper, and easier-to-assemble design.
+
+For the power inlet, there are many options. An IEC C14 connector was chosen based on its ability to handle 15A continuous, as well as its prevalence. Specifically, the IEC-EW-4 by Adam Tech was selected. It is a low-cost, 15A-rated, right-angle C14 that is primarily board-mounted, but also has a locating flange and both vertical and horizontal screw mounting considerations, making for a very rigid connector. 
+
+The power outlet was the harder of the two. To maintain interoperability with any normal wall-powered device, we wanted to design around a NEMA 5-15R. This receptacle is very hard to find in board-mount varieties. Most are rated for very low current, or are meant for connecting to wires. Most large-scale applications would mount the contacts and mold the 5-15R design into the product directly, but this is not feasible for a DIY, low-volume application like this. The first candidate explored for this application was the TE Connectivity 3-213598-2. This is the perfect part for the application, but is hard to source. Furthermore, there are lead-based variants of this PN, meaning many companies will not carry it or import it (even if the lead-free variant is specified). A second option, the 739W-X2/32 by Qualtek is used now instead. This is connector is cheaper, easier to source, and produced in higher quantities than the TE one. Its main drawback is that it appears to be intended for panel mounting, with the PCB hanging off of it, rather than the connector being located by the PCB. This may introduce complexities in designing the enclosure, but it should still be a realistic option. At the time of writing, only boards with the TE part have been deployed, and Qualtek ones are on order now. 
+
+### Fusing
