@@ -38,9 +38,7 @@ The Roland Vinyl Cutter is another machine where a simple power interruption was
 
 ## Epilog Fusion Edge Laser Cutter
 
-The SHED has 2 Fusion Edge laser cutters, an Edge 12 and an Edge 24. Both of these draw a low enough current that a simple AC switch is more than sufficient. 
-
-Alternatively, it was considered to use a USB switch to disconnect both the keyboard/mouse from the control computer, as well as the laser from the computer itself. The tradeoff here is that this would allow the laser to still operate without a keycard present. The signal relay could also be used along with the fume extractor data connection, with the access control system emulating a fume extractor fault to "turn off" the laser cutter. 
+For the Fusion Edge and Pro laser cutters, we decided to use a USB switch to turn off the computer's keyboard and mouse. The benefit of doing this is that the laser cutter will not be interrupted mid-cut if you bump your ID, and one person can be laser cutting while another preps their files to be on deck. 
 
 </details>
 
@@ -49,7 +47,7 @@ Alternatively, it was considered to use a USB switch to disconnect both the keyb
 
 ## Epilog Fusion Pro Laser Cutter
 
-The Fusion Pro at the SHED is both too high current and voltage for the AC switch to work. Therefore, either a USB switch or signal relay will have to be used to switch it. The signal relay can either be implemented in the fume extractor connection, emulating a fault signal unless a valid keycard is present, although this would mean the laser cutter itself is always on. The same goes for using a USB switch to lock out its control computer or connection to the control computer. Therefore, the most likely solution is to replace the key switch on the Fusion Pro with a signal relay. In addition to providing an easy way to turn off main power to the machine itself, we've always been concerned about losing/having the key be stolen, and suddenly not being able to turn on the machine. 
+For the Fusion Edge and Pro laser cutters, we decided to use a USB switch to turn off the computer's keyboard and mouse. The benefit of doing this is that the laser cutter will not be interrupted mid-cut if you bump your ID, and one person can be laser cutting while another preps their files to be on deck. 
 
 </details>
 
@@ -67,7 +65,7 @@ The Bantam CNC Mill is small enough that directly interrupting its AC power is s
 
 ## ProtoTrak ELX Lathe
 
-The ELX controller has a 4 pin connector out the back labeled "E-stop", that is used to indicate to the spindle motor that the e-stop has been pressed and to brake. Interrupting this wire with a Signal Relay will make it so the spindle cannot be activated without a key card, but the controller and X/Y axes can still be used as normal.
+The ELX controller has a 1 pin connector out the back labeled "E-stop", that is used to indicate to the spindle motor that the e-stop has been pressed and to brake. Interrupting this wire with a Signal Relay will make it so the spindle cannot be activated without a key card, but the controller and X/Y axes can still be used as normal.
 
 </details>
 
@@ -125,7 +123,6 @@ The Sawstop was the inspiration for developing the Contactor Switch. It is imple
 
 ![image](https://github.com/user-attachments/assets/13039857-7e39-4d9e-adc6-4adb568b7a55)
 
-
 </details>
 
 <details>
@@ -173,7 +170,7 @@ The SS24T has a 1HP motor, so it can be controlled with the AC switch.
 
 ## Laguna PX20 Planer
 
-The PX20 has a limit switch on the hood, that a signal relay can go in series with to control the machine. 
+The PX20 has a limit switch on the hood, running at 120VAC, so a contactor switch can go in series to control it as well as provide power.
 
 </details>
 
@@ -182,7 +179,7 @@ The PX20 has a limit switch on the hood, that a signal relay can go in series wi
 
 ## Laguna JX8 Jointer
 
-The JX8 has a knee stop bar on it, that internally is a limit switch. A signal relay in series with this will stop the motor from moving. 
+The JX8 has a knee stop bar on it, that internally is a limit switch. A contactor switch in series with this will stop the motor from moving, and also powers the ACS. 
 
 </details>
 
@@ -238,7 +235,9 @@ The Panel Saw will probably just be an AC switch on the power to the saw itself,
 
 ## Haas TM1P CNC Mill
 
-On Haas machines, we've found the best solution is to go in series with the door interlock switch. This provides a low-voltage, easy-to-adapt interface for a signal relay. With the door interlock stuck in the open position, you cannot complete the machine startup sequence, spin the spindle, turn on coolant, or execute programs. 
+Modern Haas machines have a secondary emergency stop on the IO PCB intended to connect to a robot cell. By connecting one channel of the Signal Relay as the NC switch, and the other as the NO switch, we can interface with this plug. There is a 120V outlet in the Haas control panel, that we can connect a USB wall wart to, to power the signal relay. 
+
+[See this page on the Haas website for more details](https://www.haascnc.com/service/troubleshooting-and-how-to/reference-documents/robot-integration-aid---ngc.html)
 
 </details>
 
@@ -247,8 +246,9 @@ On Haas machines, we've found the best solution is to go in series with the door
 
 ## Haas ST10 CNC Lathe
 
-On Haas machines, we've found the best solution is to go in series with the door interlock switch. This provides a low-voltage, easy-to-adapt interface for a signal relay. With the door interlock stuck in the open position, you cannot complete the machine startup sequence, spin the spindle, turn on coolant, or execute programs. 
+Modern Haas machines have a secondary emergency stop on the IO PCB intended to connect to a robot cell. By connecting one channel of the Signal Relay as the NC switch, and the other as the NO switch, we can interface with this plug. There is a 120V outlet in the Haas control panel, that we can connect a USB wall wart to, to power the signal relay. 
 
+[See this page on the Haas website for more details](https://www.haascnc.com/service/troubleshooting-and-how-to/reference-documents/robot-integration-aid---ngc.html)
 </details>
 
 <details>
