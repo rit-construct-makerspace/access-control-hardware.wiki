@@ -33,6 +33,13 @@ There are two editions of the Core - a Lite Edition and the Full Edition. The Li
 * V2.3.2 is the first stable, public, widely-deployed version of the hardware. 
 
 ## Frontend Software Changelog
+### V232-FE-250117
+* New Features:
+  * Changes to keyswitch overrides; The key switch can now be turned at any time to lock out the machine. The machine cannot be taken out of lockout or put into always-on mode without a "Valid ID" present. See below for more info.
+  * "Valid ID" recognition - the backend now keeps a list of valid IDs, which are used when the network cannot be reached or for non-auth checks.
+* Removed Features:
+  * The button no longer needs to be pressed down for the keyswitch to work. 
+  * The help button functionality was removed due to lack of use, and it being potentially the cause of the persistent "pink eye" bug.
 ### V232-FE-241017
 * 241017 is the first stable, public, widely-deployed version of the frontend software.
 * New Features:
@@ -45,6 +52,11 @@ There are two editions of the Core - a Lite Edition and the Full Edition. The Li
   * Key position now properly read on startup, so machine can be powered on into a locked-out or locked-on state.
 
 ## Backend Software Changelog
+### V232-BE-240117
+* New Features:
+  * The backend now keeps a list of valid IDs that have unlocked the machine in the past. This list is referenced for changes to the keyswitch and for auth when there is no network connection.
+* Bug Fixes:
+  * Fixed a but where the system always reported session lengths as 0 in the "State Change" status update. 
 ### V232-BE-241017
 * 241017 is the first stable, public, widely-deployed version of the backend software.
 * New features:
