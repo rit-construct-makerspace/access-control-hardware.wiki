@@ -81,9 +81,12 @@ There are two editions of the Core - a Lite Edition and the Full Edition. The Li
 
 The AC power switch is the most common switch type, being used to interrupt an AC power connection to a device. It has a single NEMA 5-15R (standard North American outlet) grounded receptacle for plugging the device into, and an IEC-320-C14 (standard computer power cable) receptacle as the power inlet. There are 2 fuses on the board, one protecting the power output, and one protecting the internal circuitry. 
 
-The switch is rated for continuous 15A connection, and is able to make/break connections in excess of 30A. The switch is rated to output a consistent 500mA at 5v, with a current-limiting output capable of surviving a perpetual short.
+The switch is rated for continuous 15A connection, and is able to make/break connections in excess of 30A. The switch harvests some of the AC power on the input to power the ACS, it is rated to output a consistent 500mA at 5v, with a current-limiting output capable of surviving a perpetual short.
 
 ## Mechanical Changelog
+### 2-13-25 for V2.1.1
+* Added optional mounting bracket for better mounting the AC Power Switch
+* Added optional plug bracket that stops the AC Power Switch from being unplugged and bypassed.
 ### 10-22-24 for V2.1.1
 * Adapted case for new receptacle.
 * Made case slightly larger to accommodate improperly-cut leads on THT parts.
@@ -102,7 +105,7 @@ The switch is rated for continuous 15A connection, and is able to make/break con
 
 # Contactor Switch
 
-The Contactor switch is for integration into high-current, high-voltage equipment. It is capable of running on up to a 250V AC input, and is intended to be used in conjunction with a contactor already integrated into the machine, and/or put in series with a high-voltage, low-current control loop at currents less than 2A. Optional EMI filtering and earthing protection available through a screw lug.
+The Contactor switch is for integration into high-current, high-voltage equipment. It is capable of running on up to a 250V AC input, and is intended to be used in conjunction with a contactor already integrated into the machine, and/or put in series with a high-voltage, low-current (<2A) control loop. Optional EMI filtering and earthing protection available through a screw lug.
 
 A regulated 5v at 500mA is provided to the Core, with a perpetual short-to-ground protection. 
 
@@ -125,11 +128,15 @@ The USB Hub Switch is intended for restricting access to hardware by making thei
 
 ## Mechanical Changelog
 ### 10-22-24 for V2.0.2
-* New case design from scratch - easier to assemble, fully encapsulates wires for tamper resistance, counterbores bolts and nuts, mounting spot for Dual-Lock.
+* New case design from scratch; 
+* Easier to assemble.
+* Fully encapsulates wires for tamper resistance.
+* Counterbores bolts and nuts.
+* Mounting spot for Dual-Lock.
 
 ## Hardware Changelog
 ### V2.0.2 - May 2024
-* V2.0.2 i the first stable, public, widely-deployed version of the switch.
+* V2.0.2 is the first stable, public, widely-deployed version of the switch.
 * Swapped USB-C port for an easier-to-assemble, more rugged USB-B port.
 
 ##TODO List
@@ -137,9 +144,9 @@ The USB Hub Switch is intended for restricting access to hardware by making thei
 
 # Signal Relay Switch
 
-The Signal Relay Switch is for integrated with low-voltage, low-current systems. It is unique from the other switches in that it is the only one to offer both Normally Open and Normally Closed functionality, depending on wiring. It also has 2 simultaneously-switched channels, allowing for control of multiple sub-systems of the equipment. Each channel is rated for 1A at 30VDC or 0.5A at 120VAC, with a maximum switching voltage of 220VDC or 250VAC, and a max current of 7.5A for resistive loads. 
+The Signal Relay Switch is for integrated with low-voltage, low-current systems. It is unique from the other switches in that it is the only one to offer both Normally Open and Normally Closed functionality, depending on wiring. It also has 2 simultaneously-switched channels, allowing for control of multiple sub-systems of the equipment. Each channel is rated for 1A at 30VDC or 0.5A at 120VAC, with a maximum switching voltage of 220VDC or 250VAC, and a max current of 7.5A for resistive loads. Each channel of the relay has a 5x20mm fuse holder for protecting the connected circuit and/or the switching element. 
 
-Power through the Signal Relay Switch is provided with an accessory USB-B port. The USB port is fused, along with independent fuses for each of the common lines of the relay.
+Power through the Signal Relay Switch is provided with a USB-B port. Alternatively, the Signal Relay is designed that it can be powered by the Core, if it is more convenient to provide USB power to the Core directly. 
 
 ## Mechanical Changelog
 (Nothing here yet)
@@ -166,3 +173,6 @@ This solution is preferable to using an AC power switch on the controller, as su
 ## Hardware Changelog
 ### V2.0.1
 * Initial release.
+
+## TODO List
+* Nothing TODO.
