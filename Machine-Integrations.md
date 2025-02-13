@@ -265,6 +265,6 @@ The OMAX MicroMax is a perfect candidate for a USB switch. Without the keyboard 
 
 ## Fablight 4500 Laser Cutter
 
-The Fablight 4500 has a small key interlock on the front panel, that can be piggybacked off of with a signal relay. 
+The Fablight 4500 has a secondary connection for a door switch intended for use with the tube add-on. We interrupt it with a signal relay switch to make the device read as the door being open when no keycard is present. This stops the machine from moving or firing. Power is drawn from an open USB-A port on an integrated mini computer inside the Fablight.  
 
 </details>
