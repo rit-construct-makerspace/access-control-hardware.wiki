@@ -65,7 +65,7 @@ The Bantam CNC Mill is small enough that directly interrupting its AC power is s
 
 ## ProtoTrak ELX Lathe
 
-The ELX controller has a 1 pin connector out the back labeled "E-stop", that is used to indicate to the spindle motor that the e-stop has been pressed and to brake. Interrupting this wire with a Signal Relay will make it so the spindle cannot be activated without a key card, but the controller and X/Y axes can still be used as normal.
+The ELX controller has a 1 pin connector out the back labeled "E-stop", that is used to indicate to the spindle motor that the e-stop has been pressed and to brake. Interrupting this wire with a Signal Relay will make it so the spindle cannot be activated without a key card, but the controller and X/Y axes can still be used as normal. The second channel of the signal relay is put in series with the door switch, so that CNC operation of the axes is not possible without a keycard either.
 
 </details>
 
