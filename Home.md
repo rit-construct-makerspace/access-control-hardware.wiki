@@ -10,6 +10,8 @@ The Access Control System (ACS), developed by the RIT SHED Makerspace, is a simp
 
 The ACS Core communicates with a central server to verify user status and report statistics on usage data. It can connect via 2.4GHz WiFi or 10/100 ethernet, and can dynamically swap between the two depending on what connection is better. Configuring the ACS is easy and requires no programming knowledge, and can be accomplished using any computer with a USB port. 
 
+The standard, modular design of the ACS allows the integration of other add-ons, such as automated blast gates, room sign-in readers, and workshop registration tablets. 
+
 # Table of Contents (Alphabetical Order)
 
 Access Control Devices: Specific information on each sub-device of the system.
