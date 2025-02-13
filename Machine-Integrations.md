@@ -92,7 +92,7 @@ The K3 KMS mill we have at the SHED has a "EURO E-STOP" DB9 connector on it, tha
 
 ## Laguna 14CX Bandsaw
 
-All of our Laguna bandsaws have motors too large to AC switch. Luckily, they all also have a limit switch connected to the brake pedal, that turns off the motor when it is pressed. This measures as a very low voltage, low current connection, that is easily interrupted with the signal relay.
+All of our Laguna bandsaws have motors too large to AC switch. Luckily, they all also have a limit switch connected to the brake pedal, that turns off the motor when it is pressed. this is a low-current AC connection, that we interrupt with a contactor switch, to both power ACS and to toggle the motor's contactor. 
 
 </details>
 
