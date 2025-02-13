@@ -1,12 +1,14 @@
-# System Overview
+# Overview
 
-The Access Control System (ACS), developed by the RIT SHED Makerspace, is a simple, versatile, modular, open-source solution to ensure safe access to equipment. The system integrates directly with any powered piece of equipment through one of multiple switching options, which is then linked to a card reader at the machine. Users simply need to insert their ID into the card reader, and if they are approved to use that piece of equipment, the reader will activate the aforementioned switch for as long as the user's ID card is present. Removing the ID card automatically ends the session, and returns the equipment to its locked-out state.
+Welcome to the RIT SHED Makerspace Access Control System (ACS) wiki. This page has information regarding the ACS, including notes on the design of our system, manufacturing instructions, and guides on integration and deployment. 
 
-ACS verifies user status through a standard REST API, that can be pointed at either a local or online database. Connection can be established using either 10/100 ethernet, or 2.4GHz WiFi compatible with open and password-access networks. In addition to verifying access, ACS collects and reports usage data to this database.
+Click a link in the table of contents below to see more information on a specific topic.
 
-Configuring the ACS is easy and requires no programming knowledge, and can be accomplished using any computer with a USB port. For very common settings, there are integrated DIP switches allowing in-the-field modification.
+# Executive Summary
 
-The ACS card reader has a key switch allowing the system to be locked on or locked off independent of network connection, as well as a help button that users can press to request assistance from shop staff.
+The Access Control System (ACS), developed by the RIT SHED Makerspace, is a simple, versatile, modular, open-source solution to ensure safe access to equipment. Each deployment of the ACS is comprised of 2 parts; a Core that handles user interactions and interfacing with the central server, and a switch element, which can be selected based on what is easiest to integrate with that specific piece of equipment. This approach allows for a common user interface to control access to everything from trivial devices like a computer, to incredibly complex industrial equipment.
+
+The ACS Core communicates with a central server to verify user status and report statistics on usage data. It can connect via 2.4GHz WiFi or 10/100 ethernet, and can dynamically swap between the two depending on what connection is better. Configuring the ACS is easy and requires no programming knowledge, and can be accomplished using any computer with a USB port. 
 
 # Table of Contents (Alphabetical Order)
 
