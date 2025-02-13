@@ -5,6 +5,8 @@
 4. [USB Hub Switch](https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#usb-hub-switch)
 5. [Signal Relay Switch](https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#signal-relay-switch)
 6. [KMX Switch](https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#kmx-switch)
+7. [Expansion Card](https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#Expansion-Card)
+8. [Logic Connector]((https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#Logic-Connector)
 
 # Core
 
@@ -176,3 +178,29 @@ This solution is preferable to using an AC power switch on the controller, as su
 
 ## TODO List
 * Nothing TODO.
+
+# Expansion Card
+
+The Expansion Card is a device that allows for fanning out an ACS system, with one upstream device (Core) driving multiple downstream devices (switches or similar). This can be used to switch off a device in multiple ways, or to integrate accessories like automated blast gates to a deployment. 
+
+All inputs and outputs are bidirectionally current limited to 500mA with perpetual short-to-ground connection. Power can freely flow from and to any of the DB9 connectors, allowing for diode OR-ing of multiple power supplies (using the diode internal to the switch and core).
+
+There are 20mA redrivers on each of the DB9 output switch signals from the DB9 input, to allow more fan-out over longer wires.
+
+The Expansion Card has a DS18B providing it with a unique ID number for verifying deployment integrity. 
+
+# Logic Connector
+
+The Logic Connector allows 2 upstream devices (Core) to control the same downstream device (switch). It can operate in one of 3 modes;
+* AND Mode: Both upstream devices need to have a valid output to turn on the output.
+* OR Mode: Either of the upstream devices need to have a valid output to turn on the output. 
+* AND-OR Mode: Both upstream devices need to be valid to initially activate the output, but only one or the other is needed after that to keep it valid.
+
+The mode the Logic Connector is in can be changed using a switch on the board, and can be swapped mid-operation with a 100mS grace period. 
+
+This component was developed to address situations that come up regarding complex or long-runtime machines. Some example implementations include:
+* A welder that is potentially hazardous to run, so we want to enforce buddy policy and ensure at least 2 trained personnel are present (AND Mode).
+* A laser cutter that is often used for long jobs, and students change off who is watching the machine while others go to class (OR Mode). 
+* A CNC machine that requires professional staff to review the setup and code before starting, but then the student can run on their own (AND-OR Mode).
+
+The Logic Connector has a DS18B providing it with a unique ID number for verifying deployment integrity.
