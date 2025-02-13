@@ -6,7 +6,7 @@
 5. [Signal Relay Switch](https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#signal-relay-switch)
 6. [KMX Switch](https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#kmx-switch)
 7. [Expansion Card](https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#Expansion-Card)
-8. [Logic Connector]((https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#Logic-Connector)
+8. [Logic Connector](https://github.com/rit-construct-makerspace/access-control-hardware/wiki/Access-Control-Devices#Logic-Connector)
 
 # Core
 
@@ -198,9 +198,21 @@ The Logic Connector allows 2 upstream devices (Core) to control the same downstr
 
 The mode the Logic Connector is in can be changed using a switch on the board, and can be swapped mid-operation with a 100mS grace period. 
 
+## Mechanical Changelog
+
+## Hardware Changelog
+
+## TODO List
+
 This component was developed to address situations that come up regarding complex or long-runtime machines. Some example implementations include:
 * A welder that is potentially hazardous to run, so we want to enforce buddy policy and ensure at least 2 trained personnel are present (AND Mode).
 * A laser cutter that is often used for long jobs, and students change off who is watching the machine while others go to class (OR Mode). 
 * A CNC machine that requires professional staff to review the setup and code before starting, but then the student can run on their own (AND-OR Mode).
 
 The Logic Connector has a DS18B providing it with a unique ID number for verifying deployment integrity.
+
+## Mechanical Changelog
+
+## Hardware Changelog
+
+## TODO List
